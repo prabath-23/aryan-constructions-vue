@@ -203,7 +203,9 @@ photos (Downloads/ARYAN2, Dec 2026): a key handover, slab reinforcement, a
 finished house at night, a carved main door, a storey going up, a foundation
 set-out and an engineer on a roof slab (Why). None appears anywhere else on the site.
 `tools/import_service_photos.py` maps them, gives them a light finishing
-grade and sharpening, and cuts the Why photo to its 4:3 frame.
+grade and sharpening, and cuts the Why photo to its 4:3 frame. The Turnkey photo came only as a small
+copy, so it was upscaled with Real-ESRGAN (realesrgan-x4plus) to 3840 wide
+and is served up to 4K; the steps are in the script.
 
 The originals were sent by Mani on WhatsApp. About 40
 of the 185 were selected and edited by `tools/process_client_photos.py`:

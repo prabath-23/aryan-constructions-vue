@@ -31,7 +31,7 @@ const toggle = (id) => (openId.value = openId.value === id ? null : id)
               <img
                 :src="photo(s.image).src"
                 :srcset="photo(s.image).srcset"
-                sizes="(min-width: 900px) 18vw, 40vw"
+                sizes="(max-width: 520px) 100vw, (max-width: 1000px) 40vw, 18vw"
                 :alt="photo(s.image).alt"
                 loading="lazy"
                 decoding="async"

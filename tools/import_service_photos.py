@@ -18,9 +18,12 @@ import os, subprocess, sys, tempfile
 
 # site key: (file in the ARYAN2 folder, optional crop, optional upscale)
 PHOTOS = {
-    # keys handed to the family at the garlanded door; a small image, so it is
-    # cut to keep the faces and hands central and upscaled 2x before grading
-    'service-turnkey': ('key-handover-family.png', (536, 480, 0, 50), 2),
+    # keys handed to the family at the garlanded door. The client only had a
+    # small copy (key-handover-family.png, 536 x 600), so it was cut to
+    # 536 x 480 from y 50 to keep faces and hands central, upscaled 4x with
+    # Real-ESRGAN (realesrgan-x4plus, v0.2.5.0) and taken to 3840 wide:
+    #   realesrgan-ncnn-vulkan -i in.png -o x4.png -n realesrgan-x4plus
+    'service-turnkey': ('key-handover-family-4k.png', None),
     'service-construction': ('onsite-working-hd.jpg', None),       # slab reinforcement, crew at work
     'service-architecture': ('file_00000000d50c821199bdd524f12d1c9b.png', None),  # finished house at night
     'service-interiors': ('file_000000000cb482118c3c021213ea965e.png', None),     # carved main door into the hall
@@ -40,7 +43,9 @@ GRADE = ['-channel', 'RGB', '-contrast-stretch', '0.25%x0.05%', '+channel',
 GENTLE = ['-channel', 'RGB', '-contrast-stretch', '0.1%x0.02%', '+channel',
          '-sigmoidal-contrast', '1.8x45%',
          '-unsharp', '0x20+0.12+0']
-GENTLE_KEYS = {'service-architecture', 'why'}
+GENTLE_KEYS = {'service-architecture', 'why', 'service-turnkey'}
+# served up to 4K as well as the usual widths
+FOUR_K_KEYS = {'service-turnkey'}
 
 
 def width(path):
@@ -61,7 +66,8 @@ def write(src, out, key, crop, tmp, up=1):
     scale = ['-enhance', '-filter', 'Lanczos', '-resize', f'{up * 100}%', '-unsharp', '0x1.2+0.6+0.01'] if up > 1 else []
     subprocess.run(['magick', src, '-auto-orient', *cut, *scale, *grade, graded], check=True)
     w = width(graded)
-    for s in sorted({min(s, w) for s in (640, 1200, 1800)}):
+    widths = (640, 1200, 1800, 2400, 3840) if key in FOUR_K_KEYS else (640, 1200, 1800)
+    for s in sorted({min(s, w) for s in widths}):
         subprocess.run(['magick', graded, '-filter', 'Lanczos', '-resize', f'{s}x',
                         '-unsharp', '0x0.6+0.7+0.008', '-strip', '-quality', '86',
                         '-define', 'webp:method=6', f'{out}/{key}-{s}.webp'], check=True)
