@@ -16,9 +16,11 @@ with the palm and the hills behind.
 """
 import os, subprocess, sys, tempfile
 
-# site key: (file in the ARYAN2 folder, optional crop)
+# site key: (file in the ARYAN2 folder, optional crop, optional upscale)
 PHOTOS = {
-    'service-turnkey': ('key-handover-hd.jpg', None),              # keys handed to the family
+    # keys handed to the family at the garlanded door; a small image, so it is
+    # cut to keep the faces and hands central and upscaled 2x before grading
+    'service-turnkey': ('key-handover-family.png', (536, 480, 0, 50), 2),
     'service-construction': ('onsite-working-hd.jpg', None),       # slab reinforcement, crew at work
     'service-architecture': ('file_00000000d50c821199bdd524f12d1c9b.png', None),  # finished house at night
     'service-interiors': ('file_000000000cb482118c3c021213ea965e.png', None),     # carved main door into the hall
@@ -45,7 +47,7 @@ def width(path):
     return int(subprocess.check_output(['magick', 'identify', '-format', '%w', path], text=True))
 
 
-def write(src, out, key, crop, tmp):
+def write(src, out, key, crop, tmp, up=1):
     for old in os.listdir(out):
         if old.rsplit('-', 1)[0] == key and old.endswith('.webp'):
             os.remove(os.path.join(out, old))
@@ -55,7 +57,9 @@ def write(src, out, key, crop, tmp):
         w, h, x, y = crop
         cut = ['-crop', f'{w}x{h}+{x}+{y}', '+repage']
     grade = GENTLE if key in GENTLE_KEYS else GRADE
-    subprocess.run(['magick', src, '-auto-orient', *cut, *grade, graded], check=True)
+    # small sources: a gentle noise clean-up, then a Lanczos upscale
+    scale = ['-enhance', '-filter', 'Lanczos', '-resize', f'{up * 100}%', '-unsharp', '0x1.2+0.6+0.01'] if up > 1 else []
+    subprocess.run(['magick', src, '-auto-orient', *cut, *scale, *grade, graded], check=True)
     w = width(graded)
     for s in sorted({min(s, w) for s in (640, 1200, 1800)}):
         subprocess.run(['magick', graded, '-filter', 'Lanczos', '-resize', f'{s}x',
@@ -67,6 +71,6 @@ if __name__ == '__main__':
     folder = sys.argv[1]
     out = sys.argv[2] if len(sys.argv) > 2 else 'src/assets/photos'
     with tempfile.TemporaryDirectory() as tmp:
-        for key, (name, crop) in PHOTOS.items():
-            write(os.path.join(folder, name), out, key, crop, tmp)
+        for key, (name, crop, *up) in PHOTOS.items():
+            write(os.path.join(folder, name), out, key, crop, tmp, *up)
     print(len(PHOTOS), 'photos written to', out)

@@ -15,7 +15,7 @@ const alts = {
   why: 'Aryan engineer on a roof slab ready for concrete, with hills behind',
   founder: 'Er. Manikandan M. at his desk in the Aryan Constructions & Interiors by Aryan Global Pvt. Ltd. office',
   // Aryan's own work photos (tools/import_service_photos.py), seen nowhere else on the site
-  'service-turnkey': 'Aryan handing over the keys to a family at their new home',
+  'service-turnkey': 'Aryan handing over the keys to a family at the garlanded door of their new home',
   'service-construction': 'Aryan crew tying the reinforcement for a roof slab',
   'service-architecture': 'A house designed and built by Aryan, lit up at night',
   'service-interiors': 'Carved teak main door opening onto a bright hall',
