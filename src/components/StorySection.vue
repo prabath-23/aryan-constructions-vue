@@ -28,8 +28,8 @@ const pic = founder.photo ? photo(founder.photo) : null
               :alt="pic.alt"
               loading="lazy"
               decoding="async"
-              width="1086"
-              height="1448"
+              width="996"
+              height="1328"
             >
             <span v-else class="monogram" aria-hidden="true">{{ founder.initials }}</span>
           </div>
