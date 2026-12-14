@@ -156,7 +156,7 @@ onUnmounted(() => {
 .brand { display: flex; align-items: center; gap: 0.75rem; }
 .wordmark { display: flex; flex-direction: column; line-height: 1.15; }
 .name {
-  font-family: var(--font-head);
+  font-family: var(--font-logo);
   font-weight: 700;
   font-size: 1.15rem;
   letter-spacing: 0.24em;

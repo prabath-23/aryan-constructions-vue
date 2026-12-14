@@ -77,7 +77,6 @@ onUnmounted(() => {
       </p>
 
       <div class="actions fade-2">
-        <a href="#contact" class="btn btn-gold"><span>Get a Quote</span><span class="arrow">→</span></a>
         <a href="#portfolio" class="btn btn-ghost"><span>View Our Projects</span><span class="arrow">→</span></a>
       </div>
 

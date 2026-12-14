@@ -93,9 +93,9 @@ const socials = [
   align-items: baseline;
   gap: 1rem;
   font-family: var(--font-head);
-  font-weight: 500;
+  font-weight: 600;
   font-size: clamp(1.6rem, 3.2vw, 2.5rem);
-  letter-spacing: 0.01em;
+  letter-spacing: -0.02em;
   line-height: 1.1;
   border-bottom: 1px solid var(--rule);
   padding-bottom: 0.4rem;
@@ -114,7 +114,7 @@ const socials = [
 .handle { display: block; font-size: 0.6875rem; color: var(--bone-28); }
 
 .wordmark {
-  font-family: var(--font-head);
+  font-family: var(--font-logo);
   font-weight: 700;
   /* Capped so the full name always fits the container — a wordmark clipped
      mid-letter reads as a bug, not a flourish. */

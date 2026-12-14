@@ -28,7 +28,7 @@ export const heroStats = [
 
 // Metadata strip along the bottom of the hero.
 export const heroStrip = [
-  { label: 'We do', value: 'Construction · Interiors' },
+  { label: 'We do', value: 'Constructions · Interiors' },
   { label: 'Office', value: 'Vandalur, Chennai' },
   { label: 'Call', value: '+91 93444 15551' },
 ]

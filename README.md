@@ -31,7 +31,10 @@ build locally if you want to sanity-check it first.
 
 `main` holds the source. The `gh-pages` branch holds only the built site. The
 build uses relative paths (`base: './'` in `vite.config.js`), so it works on a
-project URL, a custom domain or Hostinger. To publish a new version:
+project URL, a custom domain or Hostinger. It is served at demo.prabath.in:
+`public/CNAME` holds that domain and is copied into every build, because the
+deploy below replaces the whole branch and GitHub would drop the domain
+without it. To publish a new version:
 
 ```bash
 npm run build
@@ -98,20 +101,16 @@ converged on. Concretely:
   hero — corner brackets like a printer's crop mark or a surveyor's
   benchmark.
 
-**Type:** headlines and the wordmark are **Cinzel**, the client's brand face
-(it has no italic, so emphasis in headlines is the gold colour). Everything
-else is Libre Franklin — a revival of Morris Fuller
-Benton's Franklin Gothic, the American workhorse grotesque of signage,
-newspapers and site hoardings. One family at a few weights (400 body,
-500–600 headings/labels, 700 wordmark) reads like a real firm's printed
-material rather than the display-grotesque + monospace pairing that most
-generated sites default to. Labels and buttons are small caps-style
-uppercase with open tracking (0.12–0.16em). Emphasis inside headlines
-(`<em>` in `.display`/`.section-title`) is Franklin italic at regular weight
-in the pale annotation gold. Swap a family in one place: the `--font-*`
-tokens at the top of `src/style.css` plus the Google Fonts link in
-`index.html` (the loader in `index.html` names Cinzel too). Card and list
-titles (`h3`, `h4`) use Franklin, which reads better small.
+**Type:** **Cinzel**, the client's brand face, is used only for the logo
+wordmark (header, footer and loader; `--font-logo`). The client asked for
+it on the logo alone. Everything else is Libre Franklin, a revival of
+Franklin Gothic, the American workhorse grotesque of signage and site
+hoardings: 700 with tight tracking for headlines, 600 for card titles, 400
+for copy. Emphasis inside headlines (`<em>`) is the gold colour, not
+italic. Labels and buttons are uppercase with open tracking
+(0.12 to 0.16em). Swap a family in one place: the `--font-*` tokens at the
+top of `src/style.css` plus the Google Fonts link in `index.html` (the
+loader in `index.html` names Cinzel too).
 
 Four levels of warm black, hairline rules instead of boxes, a film-grain
 overlay at 3.5% opacity (flat black reads cheap on large screens).

@@ -45,7 +45,10 @@
      display grotesque + monospace-labels combination (Bricolage / Space
      Grotesk / Plex Mono) that reads as AI-generated. The three tokens are
      kept separate so a role can be changed later without hunting. */
-  --font-head:  "Cinzel", "Trajan Pro", Georgia, serif;
+  --font-head:  "Libre Franklin", "Franklin Gothic Medium", "Helvetica Neue", Arial, sans-serif;
+  /* Cinzel is the brand face, used ONLY for the logo wordmark (header,
+     footer, loader). Headings stay in Franklin. */
+  --font-logo:  "Cinzel", "Trajan Pro", Georgia, serif;
   --font-ui:    "Libre Franklin", "Franklin Gothic Medium", "Helvetica Neue", Arial, sans-serif;
   --font-body:  "Libre Franklin", "Franklin Gothic Book", "Helvetica Neue", Arial, sans-serif;
   /* Handwriting, for the few notes a person would scribble on a drawing:
@@ -102,15 +105,13 @@ input, textarea, select, button { font-family: inherit; font-size: inherit; }
 
 h1, h2, h3, h4 {
   font-family: var(--font-head);
-  font-weight: 600;
+  font-weight: 700;
   margin: 0;
   color: var(--bone);
-  letter-spacing: 0.01em;
+  letter-spacing: -0.02em;
   line-height: 1.1;
 }
-/* Cinzel (the brand face) for headlines; card and list titles stay in
-   Franklin, which reads better at small sizes. */
-h3, h4 { font-family: var(--font-ui); letter-spacing: -0.005em; }
+h3, h4 { font-family: var(--font-ui); font-weight: 600; letter-spacing: -0.005em; }
 
 ::selection { background: var(--mark); color: var(--ink); }
 
@@ -336,11 +337,11 @@ section { position: relative; }
 
 .display {
   font-size: var(--fs-display);
-  line-height: 1.05;
-  letter-spacing: 0.01em;
-  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-weight: 700;
 }
-/* Emphasis: Cinzel has no italic, so emphasis is the gold, at regular weight. */
+/* Emphasis is the gold, not italic, at a lighter weight. */
 .display em,
 .section-title em {
   font-style: normal;
@@ -350,9 +351,9 @@ section { position: relative; }
 
 .section-title {
   font-size: clamp(1.75rem, 3.8vw, 3.1rem);
-  line-height: 1.12;
-  letter-spacing: 0.01em;
-  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  font-weight: 700;
   max-width: 20ch;
 }
 
