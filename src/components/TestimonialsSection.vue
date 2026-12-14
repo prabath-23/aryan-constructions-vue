@@ -23,7 +23,7 @@ const initials = (name) => name.split(' ').map((w) => w[0]).join('').slice(0, 2)
 
       <figure class="featured" v-reveal>
         <blockquote>“{{ featuredQuote.quote }}”</blockquote>
-        <figcaption class="hand hand-tilt">{{ featuredQuote.author }}, about their new home</figcaption>
+        <figcaption class="note">{{ featuredQuote.author }}, about their new home</figcaption>
       </figure>
 
       <ul class="cards" v-reveal.stagger>
@@ -84,7 +84,7 @@ const initials = (name) => name.split(' ').map((w) => w[0]).join('').slice(0, 2)
   line-height: 1.3;
   color: var(--bone);
 }
-.featured figcaption { font-size: 1.5rem; }
+.featured figcaption { font-size: 0.9375rem; }
 
 .cards {
   display: grid;

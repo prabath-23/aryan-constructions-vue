@@ -30,8 +30,7 @@ const img = photo('about')
             </div>
           </div>
           <figcaption v-reveal>
-            <svg class="squiggle" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 20 C 10 4, 24 2, 36 8 M30 3 L37 8 L30 13" /></svg>
-            <span class="hand hand-tilt">Mrs. Venkata Lakshmi's home, Nedungundram</span>
+            <span class="note">Mrs. Venkata Lakshmi's home, Nedungundram</span>
           </figcaption>
         </figure>
       </div>
@@ -67,8 +66,6 @@ figcaption {
   gap: 0.6rem;
   margin-top: 1rem;
 }
-.squiggle { width: 2.25rem; height: 1.4rem; flex-shrink: 0; transform: scaleY(-1); }
-.squiggle path { fill: none; stroke: var(--gold); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 
 .tagline {
   margin: clamp(3.5rem, 8vw, 6rem) 0 0;

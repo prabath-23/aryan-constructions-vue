@@ -77,7 +77,7 @@ layout and headline. All of it lives in `src/data/content.js`. Visible text uses
 no em or en dashes; use a comma, colon, full stop or "to" instead.
 
 Section order: Hero, Who We Are, Our Story (vision, mission, founder), Team,
-Portfolio, Services, Process, Why Aryan (core values), Reviews, Contact.
+Portfolio, Services, Why Aryan (core values), Reviews, Contact.
 
 ## Design system
 
@@ -103,14 +103,15 @@ converged on. Concretely:
 
 **Type:** **Cinzel**, the client's brand face, is used only for the logo
 wordmark (header, footer and loader; `--font-logo`). The client asked for
-it on the logo alone. Everything else is Libre Franklin, a revival of
-Franklin Gothic, the American workhorse grotesque of signage and site
-hoardings: 700 with tight tracking for headlines, 600 for card titles, 400
-for copy. Emphasis inside headlines (`<em>`) is the gold colour, not
-italic. Labels and buttons are uppercase with open tracking
-(0.12 to 0.16em). Swap a family in one place: the `--font-*` tokens at the
-top of `src/style.css` plus the Google Fonts link in `index.html` (the
-loader in `index.html` names Cinzel too).
+it on the logo alone. Titles (`h1`, `h2`, the founder's name, Vision and
+Mission) are **Inter Tight** 600 with tight tracking, the client asked for
+something like Helvetica Neue (Inter Tight looks the same on Android and
+Windows, where Helvetica Neue isn't installed). Gold emphasis inside them
+(`<em>`) is the same face at 400. Everything else is Libre Franklin, a revival of Franklin Gothic: 600 for card titles, 400 for
+copy. Labels and buttons are uppercase with open tracking (0.12 to 0.16em).
+Swap a family in one place: the `--font-*` tokens at the top of
+`src/style.css` plus the Google Fonts link in `index.html` (the loader in
+`index.html` names Cinzel too).
 
 Four levels of warm black, hairline rules instead of boxes, a film-grain
 overlay at 3.5% opacity (flat black reads cheap on large screens).
@@ -134,32 +135,17 @@ marks).
   (`stroke-dashoffset` on `pathLength="1"` paths), so it starts at first
   paint with no JS chunk to wait for. Its layers shift at different depths
   with the pointer, and it sinks back as you scroll away.
-- **Process — pinned build sequence.** The section pins for ~3.4 screens while
-  one scrubbed GSAP timeline surveys the site, sets out the envelope, draws the
-  design, stacks the floors with a working crane, then turns the lights on and
-  slams a HANDED OVER stamp. It runs backwards when you scroll up; the stage
-  pills jump to each stage.
-
-### Supporting effects
-Smooth scroll (Lenis) · split-word headline reveals (`v-split`) · a
-capabilities marquee that responds to scroll speed · image wipe-reveals with a
-gold "plotter" line and inner parallax (`v-parallax`) · hand-drawn circles
-around the core-value numbers · a RECEIVED stamp on form submit · a footer
-wordmark that rises letter by letter · a faint drafting grid behind the page.
-
-### Human touch (Nov 2026)
-The client asked for a warmer, less mechanical site. So:
 - **Removed:** the magnetic pull on buttons, text that scrambled through random
   characters, 3D tilt on photos, the coordinate cursor and the CAD status bar.
   Button hovers are now a quiet colour change and a 3px arrow nudge.
-- **Handwriting** (`.hand`, Caveat) is used sparingly, like notes pencilled on a
-  drawing: photo captions, "Built for Mrs. Selvi" on each project, the founder's
-  signature, a line inviting people to the office, the footer sign-off.
+- **No handwriting or hand-drawn marks** (client's call: fully professional).
+  Captions and credits ("Built for Mrs. Selvi", photo captions) use `.note`:
+  small Franklin in gold.
 - **Reviews** are real Google reviews quoted word for word, with initials,
   stars and the rating. Never paraphrase or invent one.
-- **Founder card** shows a casual photo of Mani for now (`founder.photo`; null shows his initials)
-  (`founder.photo` in `content.js`). A real photo of Mani, and of the team on
-  site, is the single biggest improvement still to make.
+- **Our Story** is built around Mani: a large photo (`founder.photo` in
+  `content.js`; null shows his initials) beside his name, credentials and
+  bio, with Vision and Mission in a row underneath.
 
 ### How it's wired
 - `src/motion/index.js` — the registry. Components call

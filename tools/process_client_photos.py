@@ -21,7 +21,6 @@ PHOTOS = {
     # Card cover: the house front against the clouds, cropped to the facade
     'nedungundram-cover': (204, dict(rot=2, key=.04, crop=(.02, .11, .02, .45), big=True)),
     'nedungundram-1': (204, dict(rot=3, key=.05, crop=(.05, .05, .05, .44), big=True)),
-    'nedungundram-2': (182, {}),
     'nedungundram-3': (190, {}),
     'nedungundram-4': (187, {}),
     'nedungundram-5': (158, {}),
@@ -69,12 +68,9 @@ PHOTOS = {
     'porur-1': (88, dict(render=True)),
     'porur-2': (85, dict(render=True)),
     'porur-3': (89, dict(render=True)),
-    # Crops for the About, Why and Services panels
+    # Crop for the About panel. Services and Why use stock photos:
+    # tools/fetch_stock_photos.sh
     'about': (180, dict(key=.03, crop=(0, .20, 0, .24), big=True)),
-    'why': (94, dict(key=.05, crop=(0, .12, 0, .31), big=True)),
-    'service-construction': (99, dict(key=.10, crop=(.02, .12, .02, .36), big=True)),
-    'service-interiors': (187, dict(key=.04, crop=(.02, .02, .02, .24), big=True)),
-    'service-renovation': (222, dict(crop=(0, .18, 0, .10), big=True)),
 }
 
 # Night shots keep the old light-touch tone, so the lights stay bright.

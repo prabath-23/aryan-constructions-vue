@@ -62,7 +62,7 @@ const details = [
           <p class="lede" v-reveal>
             Send us the outline and we'll arrange a site visit and an itemised quote.
           </p>
-          <p class="hand hand-tilt visit" v-reveal>Or drop by our office in Vandalur. Just give us a call first!</p>
+          <p class="visit" v-reveal>Office visits in Vandalur are by appointment. Please call ahead.</p>
 
           <ul class="details" v-reveal.stagger>
             <li v-for="d in details" :key="d.label">
@@ -136,7 +136,7 @@ const details = [
 </template>
 
 <style scoped>
-.visit { margin: 1.25rem 0 0; font-size: 1.5rem; }
+.visit { margin: 1.25rem 0 0; font-size: 0.875rem; color: var(--bone-45); }
 
 .contact { padding: var(--section) 0; }
 

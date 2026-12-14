@@ -12,15 +12,18 @@ Object.values(index).forEach((list) => list.sort((a, b) => a.w - b.w))
 
 const alts = {
   about: 'Glass staircase with a gold-finish rail above a double-height living room and kitchen',
-  why: 'Corner house with wood cladding and vertical fins against a blue sky',
+  why: 'Engineers inspecting a building under construction',
   founder: 'Er. Manikandan M., Founder and Managing Director of Aryan Constructions & Interiors',
-  'service-construction': 'Upper floors of a white corner house with a curved balcony',
-  'service-interiors': 'Double-height marble feature wall with a ring chandelier',
-  'service-renovation': 'Floating staircase with step lights beside a carved wooden unit',
+  // Stock (tools/fetch_stock_photos.sh): generic work, not Aryan projects
+  'service-turnkey': 'Workers tying reinforcement on a concrete frame',
+  'service-construction': 'Building frame in formwork and scaffolding',
+  'service-architecture': 'Architect drafting a plan by hand',
+  'service-interiors': 'Living room with a gold chandelier and warm lighting',
+  'service-renovation': 'Room stripped back during renovation',
+  'service-consultation': 'Two engineers in hard hats checking a wall',
 
   'nedungundram-cover': 'House front with geometric cladding and a jali screen against the sky',
   'nedungundram-1': 'House front with geometric cladding and a jali screen',
-  'nedungundram-2': 'Double-height living area seen from a glass staircase',
   'nedungundram-3': 'White modular kitchen with an island counter',
   'nedungundram-4': 'Double-height marble feature wall with a ring chandelier',
   'nedungundram-5': 'Floating staircase with glass and gold-finish railing',

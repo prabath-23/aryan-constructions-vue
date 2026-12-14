@@ -3,39 +3,60 @@ import LineIcon from './LineIcon.vue'
 import { founder, story } from '../data/content'
 import { photo } from '../data/photos'
 
-const img = photo('selaiyur-2')
+const pic = founder.photo ? photo(founder.photo) : null
 </script>
 
 <template>
   <section class="story" id="story">
-    <div class="container grid">
-      <div class="left">
-        <div class="index-rule" v-reveal>
-          <span class="num">A-002</span>
-          <span class="line"></span>
-          <span class="label">About Us</span>
-        </div>
-        <h2 class="section-title" v-split>Our Story. <em>Our Vision.</em></h2>
+    <div class="container">
+      <div class="index-rule" v-reveal>
+        <span class="num">A-002</span>
+        <span class="line"></span>
+        <span class="label">About Us</span>
+      </div>
+      <h2 class="section-title" v-split>Our Story. <em>Our Vision.</em></h2>
 
-        <div class="prose" v-reveal.stagger>
-          <p v-for="(para, i) in story.paragraphs" :key="i" class="body-copy">{{ para }}</p>
-        </div>
-
-        <ul class="facts" v-reveal.stagger>
-          <li v-for="f in story.facts" :key="f.label">
-            <LineIcon :name="f.icon" />
-            <span><strong>{{ f.value }}</strong>{{ f.label }}</span>
-          </li>
-        </ul>
-
-        <div class="frame frame-media" v-reveal.clip>
-          <div class="rv" v-parallax="0.12">
-            <img :src="img.src" :srcset="img.srcset" sizes="(min-width: 1000px) 45vw, 100vw" :alt="img.alt" loading="lazy" decoding="async" width="1200" height="900">
+      <!-- The founder: his photo on the left, who he is on the right -->
+      <div class="founder">
+        <figure class="photo" v-reveal>
+          <div class="frame">
+            <img
+              v-if="pic"
+              :src="pic.src"
+              :srcset="pic.srcset"
+              sizes="(min-width: 900px) 40vw, 100vw"
+              :alt="pic.alt"
+              loading="lazy"
+              decoding="async"
+              width="1086"
+              height="1358"
+            >
+            <span v-else class="monogram" aria-hidden="true">{{ founder.initials }}</span>
           </div>
+          <figcaption class="note">{{ founder.caption }}</figcaption>
+        </figure>
+
+        <div class="about" v-reveal>
+          <p class="label">Our Founder</p>
+          <h3 class="name">{{ founder.name }}</h3>
+          <p class="role">{{ founder.role }}</p>
+          <ul class="creds">
+            <li v-for="c in founder.credentials" :key="c">{{ c }}</li>
+          </ul>
+          <div class="bio">
+            <p v-for="(para, i) in founder.bio" :key="i" class="body-copy">{{ para }}</p>
+          </div>
+
+          <ul class="facts">
+            <li v-for="f in story.facts" :key="f.label">
+              <LineIcon :name="f.icon" />
+              <span><strong>{{ f.value }}</strong>{{ f.label }}</span>
+            </li>
+          </ul>
         </div>
       </div>
 
-      <div class="right">
+      <div class="vm-row">
         <div class="vm" v-reveal>
           <span class="icon-box"><LineIcon name="binoculars" /></span>
           <div>
@@ -50,35 +71,6 @@ const img = photo('selaiyur-2')
             <p class="body-copy">{{ story.mission }}</p>
           </div>
         </div>
-
-        <article class="founder" v-reveal>
-          <div class="founder-head">
-            <img
-              v-if="founder.photo"
-              class="portrait"
-              :src="photo(founder.photo).src"
-              :srcset="photo(founder.photo).srcset"
-              sizes="88px"
-              :alt="photo(founder.photo).alt"
-              width="96"
-              height="96"
-            >
-            <span v-else class="portrait monogram" aria-hidden="true">
-              {{ founder.initials }}
-              <span class="ph">Add a photo of Mani</span>
-            </span>
-            <div>
-              <p class="label">Our Founder</p>
-              <h3 class="name">{{ founder.name }}</h3>
-              <p class="role">{{ founder.role }}</p>
-            </div>
-          </div>
-          <ul class="creds">
-            <li v-for="c in founder.credentials" :key="c">{{ c }}</li>
-          </ul>
-          <p v-for="(para, i) in founder.bio" :key="i" class="body-copy">{{ para }}</p>
-          <p class="sign"><span class="hand">{{ founder.signature }}</span><span class="sign-role">Founder, Aryan</span></p>
-        </article>
       </div>
     </div>
   </section>
@@ -90,24 +82,78 @@ const img = photo('selaiyur-2')
   background: var(--ink-1);
   border-top: 1px solid var(--rule);
 }
+.section-title { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
 
-.grid {
+.founder {
   display: grid;
-  grid-template-columns: 1fr 1.05fr;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
   gap: clamp(2.5rem, 6vw, 6rem);
-  align-items: start;
-}
-@media (min-width: 1000px) {
-  .right { border-left: 1px solid var(--rule); padding-left: clamp(2rem, 4vw, 4rem); }
+  align-items: center;
 }
 
-.prose { display: grid; gap: 1.1rem; margin-top: 1.75rem; }
+/* Photo: a plain gold-ruled frame, offset by a hairline, like a mounted print */
+.photo { margin: 0; position: relative; }
+.frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--ink-2);
+  border: 1px solid rgba(206, 164, 55, 0.55);
+}
+.frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo::before {
+  content: "";
+  position: absolute;
+  inset: 0.9rem -0.9rem -0.9rem 0.9rem;
+  border: 1px solid var(--rule);
+  z-index: -1;
+}
+.monogram {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--gold);
+  background: var(--gold-wash);
+}
+.photo figcaption { margin-top: 1.6rem; }
+
+.about .label { color: var(--bone-45); margin: 0 0 0.6rem; }
+.name {
+  font-family: var(--font-head);
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.5rem;
+}
+.role {
+  margin: 0 0 1.5rem;
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.creds { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.75rem; }
+.creds li {
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--rule);
+  color: var(--bone-70);
+}
+.bio { display: grid; gap: 1rem; }
 
 .facts {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem 2.25rem;
-  margin: 2.25rem 0;
+  margin-top: 2.25rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--rule);
 }
 .facts li { display: flex; align-items: center; gap: 0.7rem; color: var(--gold); }
 .facts span {
@@ -123,20 +169,16 @@ const img = photo('selaiyur-2')
 }
 .facts strong { color: var(--bone); font-size: 0.75rem; }
 
-.frame {
-  aspect-ratio: 16 / 10;
-  border: 1px solid var(--rule);
-  background: var(--ink-2);
-}
-
-.vm {
+/* Vision and mission side by side under the founder */
+.vm-row {
   display: grid;
-  grid-template-columns: 3.5rem 1fr;
-  gap: 1.25rem;
-  padding-bottom: 2rem;
-  margin-bottom: 2rem;
-  border-bottom: 1px solid var(--rule);
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  margin-top: clamp(4rem, 8vw, 6.5rem);
+  padding-top: clamp(2.5rem, 5vw, 3.5rem);
+  border-top: 1px solid var(--rule);
 }
+.vm { display: grid; grid-template-columns: 3.5rem 1fr; gap: 1.25rem; align-items: start; }
 .icon-box {
   display: grid;
   place-items: center;
@@ -145,80 +187,16 @@ const img = photo('selaiyur-2')
   border: 1px solid var(--rule);
   color: var(--gold);
 }
-.vm h3 { font-family: var(--font-head); font-size: clamp(1.35rem, 2.2vw, 1.75rem); margin-bottom: 0.6rem; }
-.vm h3 em { font-style: normal; color: var(--gold); }
+.vm h3 { font-family: var(--font-head); font-size: clamp(1.4rem, 2.3vw, 1.85rem); font-weight: 600; letter-spacing: -0.03em; margin-bottom: 0.6rem; }
+.vm h3 em { font-style: normal; font-weight: 400; color: var(--gold); }
 
-.founder {
-  position: relative;
-  padding: clamp(1.75rem, 3vw, 2.5rem);
-  border: 1px solid rgba(206, 164, 55, 0.55);
-  border-radius: 10px;
-  background: linear-gradient(160deg, var(--gold-wash), transparent 55%);
-}
-.founder-head { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.25rem; }
-.portrait {
-  position: relative;
-  flex-shrink: 0;
-  width: 5.5rem;
-  height: 5.5rem;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid rgba(206, 164, 55, 0.55);
-}
-.monogram {
-  display: grid;
-  place-items: center;
-  font-family: var(--font-head);
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--gold);
-  background: var(--gold-wash);
-}
-.monogram .ph { display: none; }
-.review-mode .monogram .ph {
-  display: block;
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  translate: -50% 0.4rem;
-  white-space: nowrap;
-  font-family: var(--font-ui);
-  font-size: 0.625rem;
-  letter-spacing: 0.04em;
-}
-.founder .label { color: var(--bone-45); margin: 0 0 0.4rem; }
-.sign { display: flex; align-items: baseline; gap: 0.9rem; margin: 1.5rem 0 0; }
-.sign .hand { font-size: 2.1rem; font-weight: 600; transform: rotate(-4deg); display: inline-block; }
-.sign-role { font-size: 0.6875rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bone-28); }
-.founder .name { font-family: var(--font-head); font-size: clamp(1.4rem, 2.6vw, 2rem); margin-bottom: 0.35rem; }
-.role {
-  margin: 0;
-  font-family: var(--font-ui);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-.creds { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
-.creds li {
-  font-size: 0.6875rem;
-  letter-spacing: 0.06em;
-  padding: 0.3rem 0.65rem;
-  border: 1px solid var(--rule);
-  color: var(--bone-70);
-}
-.founder .body-copy + .body-copy { margin-top: 0.9rem; }
-
-@media (max-width: 999px) {
-  .grid { grid-template-columns: 1fr; }
+@media (max-width: 899px) {
+  .founder { grid-template-columns: 1fr; }
+  .photo { max-width: 30rem; margin-right: 0.9rem; }
+  .vm-row { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
-  .founder-head { gap: 1rem; }
-  .portrait { width: 3.75rem; height: 3.75rem; }
-  .monogram { font-size: 1.05rem; }
-  .founder .name { font-size: 1.3rem; }
-  .role { letter-spacing: 0.14em; }
+  .vm { grid-template-columns: 2.75rem 1fr; gap: 1rem; }
+  .icon-box { width: 2.75rem; height: 2.75rem; }
 }
 </style>

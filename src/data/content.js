@@ -45,11 +45,6 @@ export const intro = {
 }
 
 export const story = {
-  paragraphs: [
-    'Established in 2019, Aryan Constructions & Interiors is led by Er. Manikandan M., Founder and Managing Director and a CMDA-registered construction engineer.',
-    'Based in Vandalur, Chennai, we bring together architectural creativity, engineering knowledge and construction expertise to deliver thoughtfully planned residential and commercial spaces.',
-    'Under his leadership, Aryan is driven by professional standards, quality workmanship, client-focused planning and responsible project execution.',
-  ],
   facts: [
     { icon: 'calendar', value: 'Est.', label: '2019' },
     { icon: 'layers', value: '60+', label: 'Projects' },
@@ -61,11 +56,10 @@ export const story = {
 
 export const founder = {
   name: 'Er. Manikandan M.',
-  // A photo key from photos.js (null shows his initials instead). This is a
-  // casual photo for now: swap in a proper portrait when there is one.
+  // A photo key from photos.js (null shows his initials instead).
   photo: 'founder',
+  caption: 'Mani at the Aryan office, Vandalur',
   initials: 'MM',
-  signature: 'Manikandan M.',
   role: 'Founder & Managing Director',
   credentials: ['B.E. Civil Engineering', 'CMDA-Registered Construction Engineer', '12+ Years Experience'],
   bio: [
@@ -94,7 +88,7 @@ export const services = [
   {
     id: 'turnkey',
     title: 'Turnkey Construction',
-    image: 'selaiyur-1',
+    image: 'service-turnkey',
     summary: 'End-to-end construction, from planning and material procurement to execution and final handover.',
     description: 'We manage every stage, from architectural planning and material procurement to construction, finishing and final handover, with quality workmanship, transparent cost planning and seamless project coordination.',
   },
@@ -108,7 +102,7 @@ export const services = [
   {
     id: 'architecture',
     title: 'Architectural Design & Planning',
-    image: 'porur-1',
+    image: 'service-architecture',
     summary: 'Thoughtful architectural designs, functional space planning, 2D drawings and 3D elevations.',
     description: 'Our in-house architecture team designs residential, commercial, industrial and institutional projects: space planning, architectural drawings, 3D elevation designs and customised building layouts that combine modern design with practical engineering.',
   },
@@ -129,7 +123,7 @@ export const services = [
   {
     id: 'consultation',
     title: 'Consultation & Project Management',
-    image: 'mapedu-5',
+    image: 'service-consultation',
     summary: 'Construction consultation, cost estimation, site supervision and coordinated project execution.',
     description: 'Professional construction consultation, project planning, cost estimation, site supervision, quality monitoring and execution coordination, from initial planning to final handover.',
   },
@@ -149,7 +143,7 @@ export const projects = [
     client: 'Mrs. Venkata Lakshmi',
     category: 'home',
     cover: 'nedungundram-cover',
-    images: ['nedungundram-1', 'nedungundram-2', 'nedungundram-3', 'nedungundram-4', 'nedungundram-5', 'nedungundram-6', 'nedungundram-7', 'nedungundram-8'],
+    images: ['nedungundram-1', 'nedungundram-3', 'nedungundram-4', 'nedungundram-5', 'nedungundram-6', 'nedungundram-7', 'nedungundram-8'],
     description: 'A double-height living room with a marble feature wall, a floating staircase with gold-finish railing, a full kitchen and carved wooden doors.',
   },
   {
@@ -210,14 +204,6 @@ export const projects = [
     images: ['porur-1', 'porur-2', 'porur-3'],
     description: 'A three-floor building with two front designs to choose from. These are 3D design views, not photos.',
   },
-]
-
-export const processSteps = [
-  { index: '01', title: 'Enquiry', description: 'Call, WhatsApp or fill in the form. Tell us about your plot and what you want to build.' },
-  { index: '02', title: 'Site Visit', description: 'We visit the site with you to understand what you want and what we need to work around.' },
-  { index: '03', title: 'Design & Quote', description: "An itemised quote, so you know exactly what you're paying for." },
-  { index: '04', title: 'Build', description: 'Regular updates and one contact for the whole build.' },
-  { index: '05', title: 'Handover', description: 'We walk through the finished job with you, fix anything left, and hand over the paperwork.' },
 ]
 
 // The client's core values, shown as "Why choose Aryan?"

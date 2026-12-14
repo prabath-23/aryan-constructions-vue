@@ -30,10 +30,6 @@ const img = photo('why')
         <ul class="points">
           <li v-for="(v, i) in coreValues" :key="v.title" class="point" v-reveal>
             <span class="idx-wrap">
-              <!-- a hand-drawn redline circle, like a reviewer marking the item -->
-              <svg class="ring" viewBox="0 0 64 44" aria-hidden="true">
-                <path pathLength="1" d="M10 25 C 6 12, 24 4, 38 5 C 55 6, 62 17, 57 28 C 52 38, 31 41, 17 37 C 7 34, 5 25, 14 16" />
-              </svg>
               <span class="idx num-display">{{ String(i + 1).padStart(2, '0') }}</span>
             </span>
             <span class="icon-box"><LineIcon :name="v.icon" /></span>
@@ -89,31 +85,6 @@ const img = photo('why')
   font-size: 0.875rem;
   color: var(--gold);
   letter-spacing: 0.08em;
-}
-.ring {
-  position: absolute;
-  inset: -0.2rem -0.3rem;
-  width: calc(100% + 0.6rem);
-  height: calc(100% + 0.4rem);
-  overflow: visible;
-}
-.ring path {
-  fill: none;
-  stroke: var(--mark);
-  stroke-width: 1.4;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-}
-.point.is-visible .ring path {
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset 1s var(--ease-out) 0.35s;
-}
-/* Redraw on hover */
-.point:hover .ring path { animation: redraw 0.8s var(--ease-out); }
-@keyframes redraw {
-  from { stroke-dashoffset: 1; }
-  to { stroke-dashoffset: 0; }
 }
 
 .icon-box {

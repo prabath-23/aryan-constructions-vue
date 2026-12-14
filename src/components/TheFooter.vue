@@ -59,7 +59,7 @@ const socials = [
       </div>
 
       <div class="bottom">
-        <p>© {{ year }} {{ siteInfo.name }}. <span class="hand made">Building homes in Chennai since 2019</span></p>
+        <p>© {{ year }} {{ siteInfo.name }}. <span class="made">Building in Chennai since 2019.</span></p>
 
         <button class="review" :class="{ on: isOn }" :aria-pressed="isOn" @click="toggle">
           <span class="dot" aria-hidden="true"></span>
@@ -71,7 +71,7 @@ const socials = [
 </template>
 
 <style scoped>
-.made { margin-left: 0.75rem; font-size: 1.15rem; color: var(--bone-45); }
+.made { margin-left: 0.5rem; }
 
 .footer {
   border-top: 1px solid var(--rule);
@@ -94,8 +94,8 @@ const socials = [
   gap: 1rem;
   font-family: var(--font-head);
   font-weight: 600;
-  font-size: clamp(1.6rem, 3.2vw, 2.5rem);
-  letter-spacing: -0.02em;
+  font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+  letter-spacing: -0.03em;
   line-height: 1.1;
   border-bottom: 1px solid var(--rule);
   padding-bottom: 0.4rem;

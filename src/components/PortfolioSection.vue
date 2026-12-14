@@ -25,8 +25,8 @@ const filtered = computed(() =>
 
 const { open } = useLightbox()
 
-// The pinned Process section sits below this grid; when a filter changes the
-// grid's height, its scroll positions must be recalculated.
+// When a filter changes the grid's height, scroll-driven motion below it
+// must recalculate its positions.
 const onLayoutChange = () => refreshMotion()
 </script>
 
@@ -95,7 +95,7 @@ const onLayoutChange = () => refreshMotion()
                 <span class="idx num-display">{{ String(i + 1).padStart(2, '0') }}</span>
                 <span class="text">
                   <strong>{{ project.title }}</strong>
-                  <em class="hand">{{ forLabel(project) }} {{ project.client }}</em>
+                  <em class="note">{{ forLabel(project) }} {{ project.client }}</em>
                 </span>
               </span>
               <span :class="['cat', project.category]">{{ categoryLabels[project.category] }} · {{ project.images.length }}</span>
@@ -267,7 +267,7 @@ const onLayoutChange = () => refreshMotion()
   font-size: 1.15rem;
   letter-spacing: -0.01em;
 }
-.text em { font-style: normal; font-size: 1.15rem; color: var(--gold); opacity: 0.9; }
+.text em { font-size: 0.8125rem; opacity: 0.9; }
 
 .cat {
   font-size: 0.5625rem;

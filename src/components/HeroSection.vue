@@ -160,7 +160,7 @@ onUnmounted(() => {
 /* Add to the container gutter (not replace it) to clear the vertical rail */
 @media (min-width: 900px) { .hero-body { padding-left: calc(var(--gutter) + 3.5rem); } }
 
-.headline { margin: 0 0 1.5rem; font-size: clamp(1.9rem, min(4.2vw, 8vh), 4.6rem); }
+.headline { margin: 0 0 1.5rem; font-size: clamp(2.1rem, min(4.6vw, 8.5vh), 5rem); }
 @media (min-width: 560px) { .headline .in { white-space: nowrap; } }
 .mask { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
 .mask .in {

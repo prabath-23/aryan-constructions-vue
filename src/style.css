@@ -45,15 +45,13 @@
      display grotesque + monospace-labels combination (Bricolage / Space
      Grotesk / Plex Mono) that reads as AI-generated. The three tokens are
      kept separate so a role can be changed later without hunting. */
-  --font-head:  "Libre Franklin", "Franklin Gothic Medium", "Helvetica Neue", Arial, sans-serif;
+  --font-head:  "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
   /* Cinzel is the brand face, used ONLY for the logo wordmark (header,
-     footer, loader). Headings stay in Franklin. */
+     footer, loader). Titles are Inter Tight, a Helvetica Neue-style
+     neo-grotesque that looks the same on every device; copy is Franklin. */
   --font-logo:  "Cinzel", "Trajan Pro", Georgia, serif;
   --font-ui:    "Libre Franklin", "Franklin Gothic Medium", "Helvetica Neue", Arial, sans-serif;
   --font-body:  "Libre Franklin", "Franklin Gothic Book", "Helvetica Neue", Arial, sans-serif;
-  /* Handwriting, for the few notes a person would scribble on a drawing:
-     captions, the founder's signature, a word from the office. Use sparingly. */
-  --font-hand:  "Caveat", "Bradley Hand", "Segoe Print", cursive;
 
   /* Type scale */
   --fs-display: clamp(3rem, 8.6vw, 8rem);
@@ -105,11 +103,11 @@ input, textarea, select, button { font-family: inherit; font-size: inherit; }
 
 h1, h2, h3, h4 {
   font-family: var(--font-head);
-  font-weight: 700;
+  font-weight: 600;
   margin: 0;
   color: var(--bone);
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
 }
 h3, h4 { font-family: var(--font-ui); font-weight: 600; letter-spacing: -0.005em; }
 
@@ -338,22 +336,22 @@ section { position: relative; }
 .display {
   font-size: var(--fs-display);
   line-height: 1.02;
-  letter-spacing: -0.03em;
-  font-weight: 700;
+  letter-spacing: -0.04em;
+  font-weight: 600;
 }
-/* Emphasis is the gold, not italic, at a lighter weight. */
+/* Emphasis: the same face, lighter, in gold. */
 .display em,
 .section-title em {
   font-style: normal;
-  font-weight: 500;
+  font-weight: 400;
   color: var(--mark);
 }
 
 .section-title {
-  font-size: clamp(1.75rem, 3.8vw, 3.1rem);
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-  font-weight: 700;
+  font-size: clamp(1.9rem, 4vw, 3.3rem);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  font-weight: 600;
   max-width: 20ch;
 }
 
@@ -469,17 +467,17 @@ section { position: relative; }
 .link .arrow { transition: transform 0.25s ease; }
 .link:hover .arrow { transform: translateX(3px); }
 
-/* A handwritten note, in gold, slightly off-square like a pencilled margin note */
-.hand {
-  font-family: var(--font-hand);
+/* A short caption or credit line, in gold */
+.note {
+  font-family: var(--font-ui);
+  font-style: normal;
   font-weight: 500;
-  font-size: 1.4rem;
-  line-height: 1.15;
+  font-size: 0.875rem;
+  line-height: 1.4;
   letter-spacing: 0;
   text-transform: none;
   color: var(--gold);
 }
-.hand-tilt { display: inline-block; transform: rotate(-2.5deg); transform-origin: left center; }
 
 /* The logo's 2×2 window, reused as a structural bullet */
 .glyph {

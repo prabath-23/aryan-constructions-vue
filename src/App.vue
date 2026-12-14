@@ -8,7 +8,6 @@ import TeamSection from './components/TeamSection.vue'
 import ServicesSection from './components/ServicesSection.vue'
 import MarqueeBand from './components/MarqueeBand.vue'
 import PortfolioSection from './components/PortfolioSection.vue'
-import ProcessSection from './components/ProcessSection.vue'
 import WhySection from './components/WhySection.vue'
 import TestimonialsSection from './components/TestimonialsSection.vue'
 import ContactSection from './components/ContactSection.vue'
@@ -40,7 +39,6 @@ onMounted(() => {
       <PortfolioSection />
       <ServicesSection />
       <MarqueeBand :items="marqueeItems" />
-      <ProcessSection />
       <WhySection />
       <TestimonialsSection />
       <ContactSection />
