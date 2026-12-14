@@ -58,14 +58,10 @@ in. It draws the strokes in, then lights the window. It shows on the first visit
 in a tab only and is skipped for reduced motion. **To replay it, add `?intro` to
 the URL.**
 
-## Review mode
+## Credit
 
-Unconfirmed passages are not marked with `[PLACEHOLDER]` tags
-printed inline through the prose — that wrecked the design. Instead every
-unwritten passage is wrapped in `<span class="ph">`, and a **Review mode**
-toggle in the footer highlights them all at once in gold for a client pass.
-It's off by default (so the site presents as finished work) and the preference
-is remembered per browser.
+The footer ends with "Designed and developed by" and the 7°N wordmark
+(inline SVG), linking to https://7on.in.
 
 Contact details are real (from the Google listing).
 
@@ -232,7 +228,7 @@ project in `src/data/content.js`.
 - `src/motion/` — motion registry, shared ticker, shared IntersectionObserver
   helper, environment flags, lazy GSAP loader.
 - `src/composables/` — `useLightbox` (shared modal state), `useScrollSpy`
-  (header active-link + progress), `useReviewMode`.
+  (header active-link + progress).
 - `src/directives/` — `v-reveal`, `v-split`, `v-parallax`.
 - `src/assets/` — placeholder SVG imagery and the logo mark. Swap these for
   real photography/logo files (same filenames, or update the references in

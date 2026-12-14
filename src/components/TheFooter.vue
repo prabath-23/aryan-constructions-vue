@@ -1,8 +1,5 @@
 <script setup>
 import { navLinks, siteInfo } from '../data/content'
-import { useReviewMode } from '../composables/useReviewMode'
-
-const { isOn, toggle } = useReviewMode()
 const year = new Date().getFullYear()
 
 const letters = [...'Aryan']
@@ -61,10 +58,15 @@ const socials = [
       <div class="bottom">
         <p>© {{ year }} {{ siteInfo.name }} <span class="made">Building in Chennai since 2019.</span></p>
 
-        <button class="review" :class="{ on: isOn }" :aria-pressed="isOn" @click="toggle">
-          <span class="dot" aria-hidden="true"></span>
-          Review mode
-        </button>
+        <a class="credit" href="https://7on.in" target="_blank" rel="noopener">
+          <span>Designed and developed by</span>
+          <!-- 7°N wordmark -->
+          <svg class="seven-n" viewBox="0 0 273 123" role="img" aria-label="7°N">
+            <path d="M6 51h78L37 123" fill="none" stroke="#ECE8E0" stroke-width="11" stroke-linejoin="miter"/>
+            <circle cx="136" cy="21" r="16" fill="none" stroke="#F2662D" stroke-width="9"/>
+            <path d="M190 123V51l72 72V51" fill="none" stroke="#ECE8E0" stroke-width="11" stroke-linejoin="miter"/>
+          </svg>
+        </a>
       </div>
     </div>
   </footer>
@@ -158,29 +160,18 @@ const socials = [
 }
 .bottom p { margin: 0; font-size: 0.6875rem; color: var(--bone-28); letter-spacing: 0.04em; }
 
-.review {
+.credit {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  background: none;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  padding: 0.45rem 0.95rem;
-  font-size: 0.625rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  gap: 0.7rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
   color: var(--bone-28);
-  transition: color 0.35s var(--ease), border-color 0.35s var(--ease);
+  transition: color 0.35s var(--ease);
 }
-.review:hover { color: var(--bone-70); border-color: var(--bone-28); }
-.review.on { color: var(--gold); border-color: rgba(206, 164, 55, 0.5); }
-.dot {
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: var(--bone-28);
-  transition: background 0.35s var(--ease), box-shadow 0.35s var(--ease);
-}
-.review.on .dot { background: var(--gold); box-shadow: 0 0 0 3px rgba(206, 164, 55, 0.18); }
+.credit:hover { color: var(--bone-70); }
+.seven-n { height: 1.2rem; width: auto; display: block; opacity: 0.85; transition: opacity 0.35s var(--ease); }
+.credit:hover .seven-n { opacity: 1; }
 
 @media (max-width: 900px) {
   .top { grid-template-columns: 1fr; }
