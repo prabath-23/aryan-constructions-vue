@@ -64,7 +64,7 @@ export const founder = {
   credentials: ['B.E. Civil Engineering', 'CMDA Registered Construction Engineer', '12+ Years Experience'],
   bio: [
     'A Civil Engineering graduate from B.S. Abdur Rahman University, Chennai and a CMDA Registered Construction Engineer, he brings 12+ years of professional experience in the construction and engineering industry.',
-    'He leads the company with a focus on quality-driven execution, functional design, technical standards and transparent client relationships, guiding Aryan in creating thoughtfully designed spaces across Tamil Nadu.',
+    "Driven by a passion for building meaningful spaces, he believes that quality construction begins with trust, thoughtful planning and attention to detail. His vision is to bring together modern design and practical engineering, creating spaces that reflect each client's aspirations while standing the test of time.",
   ],
 }
 
