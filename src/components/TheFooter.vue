@@ -59,7 +59,7 @@ const socials = [
       </div>
 
       <div class="bottom">
-        <p>© {{ year }} {{ siteInfo.name }}. <span class="made">Building in Chennai since 2019.</span></p>
+        <p>© {{ year }} {{ siteInfo.name }} <span class="made">Building in Chennai since 2019.</span></p>
 
         <button class="review" :class="{ on: isOn }" :aria-pressed="isOn" @click="toggle">
           <span class="dot" aria-hidden="true"></span>

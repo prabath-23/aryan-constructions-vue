@@ -56,7 +56,7 @@ onUnmounted(() => {
     <div class="progress" :style="{ transform: `scaleX(${progress})` }"></div>
 
     <div class="container bar">
-      <a href="#top" class="brand" aria-label="Aryan Constructions &amp; Interiors home" @click="isNavOpen = false">
+      <a href="#top" class="brand" aria-label="Aryan Constructions &amp; Interiors by Aryan Global Pvt. Ltd. home" @click="isNavOpen = false">
         <img :src="logoMark" alt="" width="34" height="42">
         <span class="wordmark">
           <span class="name">Aryan</span>

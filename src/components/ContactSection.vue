@@ -75,7 +75,7 @@ const details = [
           <div class="map">
             <iframe
               :src="siteInfo.mapEmbed"
-              title="Map showing the Aryan Constructions &amp; Interiors office in Vandalur"
+              title="Map showing the Aryan Constructions &amp; Interiors by Aryan Global Pvt. Ltd. office in Vandalur"
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
             ></iframe>

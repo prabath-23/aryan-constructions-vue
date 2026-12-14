@@ -13,7 +13,7 @@ Object.values(index).forEach((list) => list.sort((a, b) => a.w - b.w))
 const alts = {
   about: 'Double-height living room and kitchen seen from a glass staircase with a gold-finish rail',
   why: 'Engineers inspecting a building under construction',
-  founder: 'Er. Manikandan M. at his desk in the Aryan Constructions & Interiors office',
+  founder: 'Er. Manikandan M. at his desk in the Aryan Constructions & Interiors by Aryan Global Pvt. Ltd. office',
   // Stock (tools/fetch_stock_photos.sh): generic work, not Aryan projects
   'service-turnkey': 'Workers tying reinforcement on a concrete frame',
   'service-construction': 'Building frame in formwork and scaffolding',
