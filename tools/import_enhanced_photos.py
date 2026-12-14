@@ -7,7 +7,8 @@ site, each into the slot its older version held.
 These are already edited, so no grade is applied: each is only resized,
 stripped of all metadata and saved as WebP (640, 1200 and up to 1800 wide,
 never wider than the file). Slots not listed here keep the photo written by
-process_client_photos.py.
+process_client_photos.py. Porur (Mr. Bhanu) is not from this set: its three
+3D views are the earlier ones, written straight to WebP at 640 and 1200.
 """
 import os, subprocess, sys
 
@@ -56,10 +57,6 @@ PHOTOS = {
     'jabamani-4': 'file_00000000e82882118ae4621cf455e2cd.png',
     'jabamani-5': 'file_000000002d0482118376e4a8462d0c4d.png',
     'jabamani-6': 'file_000000007d508211a4ed8ad018927286.png',
-    # Porur, Mr. Sathish: one design as 3D views by day, at dusk, at night
-    'porur-1': '1_20261114_151312_0000.png',
-    'porur-2': '2_20261114_151313_0001.png',
-    'porur-3': '3_20261114_151313_0002.png',
 }
 
 

@@ -198,10 +198,10 @@ export const projects = [
   {
     id: 'porur',
     title: 'Porur Site',
-    client: 'Mr. Sathish',
+    client: 'Mr. Bhanu',
     category: 'design',
     images: ['porur-1', 'porur-2', 'porur-3'],
-    description: 'A contemporary house with wood-finish fins and a stone-clad compound wall, shown by day, at dusk and at night. These are 3D design views, not photos.',
+    description: 'A three-floor building with two front designs to choose from. These are 3D design views, not photos.',
   },
 ]
 

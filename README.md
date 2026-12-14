@@ -194,8 +194,8 @@ something that looks similar elsewhere.
 Photography is **Aryan's own site photos**. Most slots now use the client's
 enhanced set (Downloads/ARYAN, Dec 2026), imported into the slot its older
 version held by `tools/import_enhanced_photos.py` (resize and strip only, no
-grade; the filename to slot map is in the script). Porur's three 3D views
-are one design by day, at dusk and at night. The few slots that set has no
+grade; the filename to slot map is in the script). Porur (Mr. Bhanu) keeps its
+earlier three 3D views: one three-floor building and its two front designs. The few slots that set has no
 version of still come from the original WhatsApp photos, below.
 
 The six Services cards and the Why Aryan panel use the client's own work

@@ -68,9 +68,9 @@ const alts = {
   'jabamani-5': 'Stairwell with a red jali wall and skylight',
   'jabamani-6': 'Living room with a cove-lit ceiling and a floating staircase beyond',
 
-  'porur-1': '3D design view of a contemporary house with wood-finish fins, by day',
-  'porur-2': '3D design view of the same house at dusk',
-  'porur-3': '3D design view of the same house at night, with facade lighting',
+  'porur-1': '3D design view of a three-floor white building with wood accents',
+  'porur-2': '3D design view of the same building from the front',
+  'porur-3': '3D design view of the second front design, with stone cladding',
 }
 
 export function photo(key) {
