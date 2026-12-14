@@ -150,19 +150,24 @@ const socials = [
   color: var(--gold);
 }
 .bottom {
+  /* The closing line sits centred, clear of the WhatsApp button that floats
+     bottom right, and wraps to two centred lines on small screens. */
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
+  align-items: baseline;
+  justify-content: center;
   flex-wrap: wrap;
+  column-gap: 2.5rem;
+  row-gap: 0.9rem;
+  text-align: center;
   border-top: 1px solid var(--rule);
-  padding: 1.5rem 0;
+  padding: 1.6rem 0;
 }
 .bottom p { margin: 0; font-size: 0.6875rem; color: var(--bone-28); letter-spacing: 0.04em; }
 
 .credit {
   display: inline-flex;
-  align-items: center;
+  /* The 7 and N stand on the text baseline, the ring rides above, as in the mark */
+  align-items: baseline;
   gap: 0.7rem;
   font-size: 0.6875rem;
   letter-spacing: 0.04em;
@@ -170,7 +175,7 @@ const socials = [
   transition: color 0.35s var(--ease);
 }
 .credit:hover { color: var(--bone-70); }
-.seven-n { height: 1.2rem; width: auto; display: block; opacity: 0.85; transition: opacity 0.35s var(--ease); }
+.seven-n { height: 1.2rem; width: auto; display: inline-block; opacity: 0.85; transition: opacity 0.35s var(--ease); }
 .credit:hover .seven-n { opacity: 1; }
 
 @media (max-width: 900px) {
@@ -179,5 +184,9 @@ const socials = [
 }
 @media (max-width: 480px) {
   .cols { grid-template-columns: 1fr; }
+  .bottom p { text-wrap: balance; }
+  .made { display: block; margin: 0.4rem 0 0; }
+  /* room below the credit so the WhatsApp button never sits beside it */
+  .bottom { padding-bottom: 5.5rem; }
 }
 </style>
