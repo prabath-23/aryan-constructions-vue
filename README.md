@@ -60,8 +60,8 @@ the URL.**
 
 ## Credit
 
-The footer ends with "Designed and developed by" and the 7°N wordmark
-(inline SVG), linking to https://7on.in.
+The footer ends with "Designed and developed by" and the 7°N logo
+(`src/assets/7on-logo.svg`, copied from the 7on-agency repo), linking to https://7on.in.
 
 Contact details are real (from the Google listing).
 
