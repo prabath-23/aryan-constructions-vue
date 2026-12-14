@@ -61,9 +61,9 @@ export const founder = {
   caption: 'Er. Manikandan M. at the Aryan office, Vandalur',
   initials: 'MM',
   role: 'Founder & Managing Director',
-  credentials: ['B.E. Civil Engineering', 'CMDA-Registered Construction Engineer', '12+ Years Experience'],
+  credentials: ['B.E. Civil Engineering', 'CMDA Registered Construction Engineer', '12+ Years Experience'],
   bio: [
-    'A Civil Engineering graduate from B.S. Abdur Rahman University, Chennai and a CMDA-registered engineer, he brings 12+ years of professional experience in the construction and engineering industry.',
+    'A Civil Engineering graduate from B.S. Abdur Rahman University, Chennai and a CMDA Registered Construction Engineer, he brings 12+ years of professional experience in the construction and engineering industry.',
     'He leads the company with a focus on quality-driven execution, functional design, technical standards and transparent client relationships, guiding Aryan in creating thoughtfully designed spaces across Tamil Nadu.',
   ],
 }
