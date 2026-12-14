@@ -62,9 +62,11 @@ const socials = [
           <span>Designed and developed by</span>
           <!-- 7°N wordmark -->
           <svg class="seven-n" viewBox="0 0 273 123" role="img" aria-label="7°N">
-            <path d="M6 51h78L37 123" fill="none" stroke="#ECE8E0" stroke-width="11" stroke-linejoin="miter"/>
-            <circle cx="136" cy="21" r="16" fill="none" stroke="#F2662D" stroke-width="9"/>
-            <path d="M190 123V51l72 72V51" fill="none" stroke="#ECE8E0" stroke-width="11" stroke-linejoin="miter"/>
+            <g fill="#EAE6DF">
+              <path d="M0 38h96v14L54 123H38l40.5-71H0z"/>
+              <path d="M178 38h17l60 68V38h14v85h-17l-60-68v68h-14z"/>
+            </g>
+            <circle cx="137" cy="21" r="15.5" fill="none" stroke="#F26430" stroke-width="10"/>
           </svg>
         </a>
       </div>
@@ -172,7 +174,7 @@ const socials = [
   transition: color 0.35s var(--ease);
 }
 .credit:hover { color: var(--bone-70); }
-.seven-n { height: 1.2rem; width: auto; display: inline-block; opacity: 0.85; transition: opacity 0.35s var(--ease); }
+.seven-n { height: 1.3rem; width: auto; display: inline-block; opacity: 0.85; transition: opacity 0.35s var(--ease); }
 .credit:hover .seven-n { opacity: 1; }
 
 @media (max-width: 900px) {
