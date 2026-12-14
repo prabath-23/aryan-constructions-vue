@@ -17,60 +17,12 @@ import glob, os, subprocess, sys, tempfile
 
 # key: (WhatsApp export number, {options})
 PHOTOS = {
-    # Nedungundram, Mrs. Venkata Lakshmi
-    # Card cover: the house front against the clouds, cropped to the facade
-    'nedungundram-cover': (204, dict(rot=2, key=.04, crop=(.02, .11, .02, .45), big=True)),
-    'nedungundram-1': (204, dict(rot=3, key=.05, crop=(.05, .05, .05, .44), big=True)),
-    'nedungundram-3': (190, {}),
-    'nedungundram-4': (187, {}),
-    'nedungundram-5': (158, {}),
-    'nedungundram-6': (164, {}),
-    'nedungundram-7': (196, dict(crop=(0, .02, 0, 0))),
-    'nedungundram-8': (201, {}),
-    # Mapedu, Mr. Prabhu
-    # Low angle from the corner: the curved balconies climb into the sky
-    'mapedu-1': (97, dict(rot=-1.5, crop=(.03, .0, .03, .08))),
-    'mapedu-2': (103, {}),
+    # Only the slots the enhanced set (import_enhanced_photos.py) has no
+    # version of. Everything else now comes from that set.
     'mapedu-3': (108, {}),
     'mapedu-4': (110, {}),
-    'mapedu-5': (122, {}),
-    'mapedu-6': (123, {}),
-    # Vandalur, Mrs. Selvi
-    'selvi-1': (212, {}),
     'selvi-2': (209, {}),
-    'selvi-3': (218, {}),
-    'selvi-4': (223, {}),
-    'selvi-5': (230, {}),
     'selvi-6': (239, {}),
-    'selvi-7': (240, {}),
-    # Mudichur, Mr. Ramesh
-    'mudichur-1': (80, dict(key=.04, crop=(.0, .04, .0, .14))),
-    'mudichur-2': (82, dict(key=.05, crop=(.01, .02, .01, .13))),
-    # Thalambur, Mr. Pondhuran
-    'thalambur-1': (129, {}),
-    'thalambur-2': (127, {}),
-    'thalambur-3': (128, {}),
-    'thalambur-4': (147, {}),
-    'thalambur-5': (154, {}),
-    'thalambur-6': (134, {}),
-    'thalambur-7': (149, {}),
-    # Selaiyur, Mr. Joel
-    'selaiyur-1': (94, dict(key=.05, crop=(.0, .0, .0, .33))),
-    'selaiyur-2': (93, dict(crop=(.0, .08, .0, .12), night=True)),
-    # Vandalur, Mr. Jabamani
-    'jabamani-1': (251, dict(crop=(.0, .10, .0, .05), night=True)),
-    'jabamani-2': (252, {}),
-    'jabamani-3': (262, {}),
-    'jabamani-4': (264, {}),
-    'jabamani-5': (269, {}),
-    'jabamani-6': (257, {}),
-    # Porur, Mr. Sathish (3D renders: tone left alone)
-    'porur-1': (88, dict(render=True)),
-    'porur-2': (85, dict(render=True)),
-    'porur-3': (89, dict(render=True)),
-    # Crop for the About panel. Services and Why use stock photos:
-    # tools/fetch_stock_photos.sh
-    'about': (180, dict(key=.03, crop=(0, .20, 0, .24), big=True)),
 }
 
 # Night shots keep the old light-touch tone, so the lights stay bright.

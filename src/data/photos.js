@@ -11,7 +11,7 @@ for (const [path, url] of Object.entries(files)) {
 Object.values(index).forEach((list) => list.sort((a, b) => a.w - b.w))
 
 const alts = {
-  about: 'Glass staircase with a gold-finish rail above a double-height living room and kitchen',
+  about: 'Double-height living room and kitchen seen from a glass staircase with a gold-finish rail',
   why: 'Engineers inspecting a building under construction',
   founder: 'Er. Manikandan M. at his desk in the Aryan Constructions & Interiors office',
   // Stock (tools/fetch_stock_photos.sh): generic work, not Aryan projects
@@ -22,7 +22,6 @@ const alts = {
   'service-renovation': 'Room stripped back during renovation',
   'service-consultation': 'Two engineers in hard hats checking a wall',
 
-  'nedungundram-cover': 'House front with geometric cladding and a jali screen against the sky',
   'nedungundram-1': 'House front with geometric cladding and a jali screen',
   'nedungundram-3': 'White modular kitchen with an island counter',
   'nedungundram-4': 'Double-height marble feature wall with a ring chandelier',
@@ -31,7 +30,8 @@ const alts = {
   'nedungundram-7': 'Carved wooden pooja room doors',
   'nedungundram-8': 'Carved wooden main door with a sunburst pattern',
 
-  'mapedu-1': 'White corner house with curved balconies, seen from below',
+  'mapedu-1': 'White corner house with curved balconies, seen from the corner',
+  'mapedu-7': 'The same house from the front, with its crescent screen and curved balconies',
   'mapedu-2': 'Staircase with timber rail and jali windows',
   'mapedu-3': 'Open living room and kitchen with a staircase behind',
   'mapedu-4': 'Living room with polished grey floor',
@@ -45,8 +45,9 @@ const alts = {
   'selvi-5': 'Window seat set into a wardrobe wall',
   'selvi-6': 'Bathroom with black and white marble walls',
   'selvi-7': 'Balcony with a stone-clad wall',
+  'selvi-8': 'Floating staircase with step lights beside a carved wooden unit',
 
-  'mudichur-1': 'Two-floor house with a glass balcony and a jali screen, seen from the corner',
+  'mudichur-1': 'Two-floor house with a glass balcony and a screen panel, beside a coconut palm',
   'mudichur-2': 'The same house from the front, with its wood-finish gate',
 
   'thalambur-1': 'Living room with a chandelier and a kitchen behind a wooden frame',
@@ -65,11 +66,11 @@ const alts = {
   'jabamani-3': 'Kitchen with a patterned tile backsplash',
   'jabamani-4': 'Carved wooden main door',
   'jabamani-5': 'Stairwell with a red jali wall and skylight',
-  'jabamani-6': 'Living room with a polished marble-look floor',
+  'jabamani-6': 'Living room with a cove-lit ceiling and a floating staircase beyond',
 
-  'porur-1': '3D design view of a three-floor white building with wood accents',
-  'porur-2': '3D design view of the same building from the front',
-  'porur-3': '3D design view of the second front design, with stone cladding',
+  'porur-1': '3D design view of a contemporary house with wood-finish fins, by day',
+  'porur-2': '3D design view of the same house at dusk',
+  'porur-3': '3D design view of the same house at night, with facade lighting',
 }
 
 export function photo(key) {

@@ -142,7 +142,6 @@ export const projects = [
     title: 'Nedungundram Site',
     client: 'Mrs. Venkata Lakshmi',
     category: 'home',
-    cover: 'nedungundram-cover',
     images: ['nedungundram-1', 'nedungundram-3', 'nedungundram-4', 'nedungundram-5', 'nedungundram-6', 'nedungundram-7', 'nedungundram-8'],
     description: 'A double-height living room with a marble feature wall, a floating staircase with gold-finish railing, a full kitchen and carved wooden doors.',
   },
@@ -151,7 +150,7 @@ export const projects = [
     title: 'Mapedu Site',
     client: 'Mr. Prabhu',
     category: 'home',
-    images: ['mapedu-1', 'mapedu-2', 'mapedu-3', 'mapedu-4', 'mapedu-5', 'mapedu-6'],
+    images: ['mapedu-1', 'mapedu-7', 'mapedu-2', 'mapedu-3', 'mapedu-4', 'mapedu-5', 'mapedu-6'],
     description: 'A corner house with curved balconies, a staircase lit through jali windows and a covered sit-out on the terrace.',
   },
   {
@@ -159,7 +158,7 @@ export const projects = [
     title: 'Vandalur Site',
     client: 'Mrs. Selvi',
     category: 'interiors',
-    images: ['selvi-1', 'selvi-2', 'selvi-3', 'selvi-4', 'selvi-5', 'selvi-6', 'selvi-7'],
+    images: ['selvi-1', 'selvi-2', 'selvi-3', 'selvi-4', 'selvi-5', 'selvi-6', 'selvi-7', 'selvi-8'],
     description: 'A green modular kitchen, wooden partition units, a floating glass staircase and marble bathrooms.',
   },
   {
@@ -202,7 +201,7 @@ export const projects = [
     client: 'Mr. Sathish',
     category: 'design',
     images: ['porur-1', 'porur-2', 'porur-3'],
-    description: 'A three-floor building with two front designs to choose from. These are 3D design views, not photos.',
+    description: 'A contemporary house with wood-finish fins and a stone-clad compound wall, shown by day, at dusk and at night. These are 3D design views, not photos.',
   },
 ]
 
