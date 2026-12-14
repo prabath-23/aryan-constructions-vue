@@ -12,15 +12,15 @@ Object.values(index).forEach((list) => list.sort((a, b) => a.w - b.w))
 
 const alts = {
   about: 'Double-height living room and kitchen seen from a glass staircase with a gold-finish rail',
-  why: 'Engineers inspecting a building under construction',
+  why: 'Aryan engineer on a roof slab ready for concrete, with hills behind',
   founder: 'Er. Manikandan M. at his desk in the Aryan Constructions & Interiors by Aryan Global Pvt. Ltd. office',
-  // Stock (tools/fetch_stock_photos.sh): generic work, not Aryan projects
-  'service-turnkey': 'Workers tying reinforcement on a concrete frame',
-  'service-construction': 'Building frame in formwork and scaffolding',
-  'service-architecture': 'Architect drafting a plan by hand',
-  'service-interiors': 'Living room with a gold chandelier and warm lighting',
-  'service-renovation': 'Room stripped back during renovation',
-  'service-consultation': 'Two engineers in hard hats checking a wall',
+  // Aryan's own work photos (tools/import_service_photos.py), seen nowhere else on the site
+  'service-turnkey': 'Aryan handing over the keys to a family at their new home',
+  'service-construction': 'Aryan crew tying the reinforcement for a roof slab',
+  'service-architecture': 'A house designed and built by Aryan, lit up at night',
+  'service-interiors': 'Carved teak main door opening onto a bright hall',
+  'service-renovation': 'A new floor going up on an existing house, in scaffolding',
+  'service-consultation': 'Aryan engineer overseeing the foundation set-out on a new site',
 
   'nedungundram-1': 'House front with geometric cladding and a jali screen',
   'nedungundram-3': 'White modular kitchen with an island counter',

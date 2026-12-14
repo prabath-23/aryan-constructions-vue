@@ -198,6 +198,13 @@ grade; the filename to slot map is in the script). Porur's three 3D views
 are one design by day, at dusk and at night. The few slots that set has no
 version of still come from the original WhatsApp photos, below.
 
+The six Services cards and the Why Aryan panel use the client's own work
+photos (Downloads/ARYAN2, Dec 2026): a key handover, slab reinforcement, a
+finished house at night, a carved main door, a storey going up, a foundation
+set-out and an engineer on a roof slab (Why). None appears anywhere else on the site.
+`tools/import_service_photos.py` maps them, gives them a light finishing
+grade and sharpening, and cuts the Why photo to its 4:3 frame.
+
 The originals were sent by Mani on WhatsApp. About 40
 of the 185 were selected and edited by `tools/process_client_photos.py`:
 framing and tone only, nothing in a building is painted out. To change the
