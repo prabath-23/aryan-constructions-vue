@@ -139,8 +139,8 @@ marks).
   small Franklin in gold.
 - **Reviews** are real Google reviews quoted word for word, with initials,
   stars and the rating. Never paraphrase or invent one.
-- **Our Story** is built around Mani: his office photo at 3:4, only
-  lightly trimmed (the client asked for a light crop, not a tight one), beside his
+- **Our Story** is built around Mani: his office photo, cropped by
+  the client to cut the desk away (1220 x 1088, shown whole in a frame of that shape), beside his
   name, credentials and bio, with Vision and Mission in a row underneath.
   `founder.photo` in `content.js`; null shows his initials.
 
