@@ -73,7 +73,6 @@ const socials = [
 </template>
 
 <style scoped>
-.made { margin-left: 0.5rem; }
 
 .footer {
   border-top: 1px solid var(--rule);
@@ -150,18 +149,16 @@ const socials = [
   color: var(--gold);
 }
 .bottom {
-  /* The closing line sits centred, clear of the WhatsApp button that floats
-     bottom right, and wraps to two centred lines on small screens. */
+  /* Copyright at the left end, the 7°N credit at the right end */
   display: flex;
-  align-items: baseline;
-  justify-content: center;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
   flex-wrap: wrap;
-  column-gap: 2.5rem;
-  row-gap: 0.9rem;
-  text-align: center;
   border-top: 1px solid var(--rule);
   padding: 1.6rem 0;
 }
+.made { margin-left: 0.5rem; }
 .bottom p { margin: 0; font-size: 0.6875rem; color: var(--bone-28); letter-spacing: 0.04em; }
 
 .credit {
@@ -184,9 +181,8 @@ const socials = [
 }
 @media (max-width: 480px) {
   .cols { grid-template-columns: 1fr; }
-  .bottom p { text-wrap: balance; }
+  .bottom { flex-direction: column; align-items: flex-start; }
+  .bottom p { text-wrap: pretty; }
   .made { display: block; margin: 0.4rem 0 0; }
-  /* room below the credit so the WhatsApp button never sits beside it */
-  .bottom { padding-bottom: 5.5rem; }
 }
 </style>
