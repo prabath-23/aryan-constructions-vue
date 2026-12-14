@@ -159,7 +159,9 @@ const socials = [
 
 .credit {
   display: inline-flex;
-  align-items: baseline;
+  /* text sits on the logo's vertical centre */
+  align-items: center;
+  line-height: 1;
   gap: 0.7rem;
   font-size: 0.6875rem;
   letter-spacing: 0.04em;
