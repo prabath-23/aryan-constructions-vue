@@ -58,7 +58,7 @@ export const founder = {
   name: 'Er. Manikandan M.',
   // A photo key from photos.js (null shows his initials instead).
   photo: 'founder',
-  caption: 'Mani at the Aryan office, Vandalur',
+  caption: 'Er. Manikandan M. at the Aryan office, Vandalur',
   initials: 'MM',
   role: 'Founder & Managing Director',
   credentials: ['B.E. Civil Engineering', 'CMDA-Registered Construction Engineer', '12+ Years Experience'],

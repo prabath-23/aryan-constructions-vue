@@ -143,9 +143,10 @@ marks).
   small Franklin in gold.
 - **Reviews** are real Google reviews quoted word for word, with initials,
   stars and the rating. Never paraphrase or invent one.
-- **Our Story** is built around Mani: a large photo (`founder.photo` in
-  `content.js`; null shows his initials) beside his name, credentials and
-  bio, with Vision and Mission in a row underneath.
+- **Our Story** is built around Mani: his office photo, shown whole and
+  uncropped at its own 3:4 shape (the client asked for no crop), beside his
+  name, credentials and bio, with Vision and Mission in a row underneath.
+  `founder.photo` in `content.js`; null shows his initials.
 
 ### How it's wired
 - `src/motion/index.js` — the registry. Components call

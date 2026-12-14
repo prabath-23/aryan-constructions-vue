@@ -29,7 +29,7 @@ const pic = founder.photo ? photo(founder.photo) : null
               loading="lazy"
               decoding="async"
               width="1086"
-              height="1358"
+              height="1448"
             >
             <span v-else class="monogram" aria-hidden="true">{{ founder.initials }}</span>
           </div>
@@ -95,7 +95,8 @@ const pic = founder.photo ? photo(founder.photo) : null
 .photo { margin: 0; position: relative; }
 .frame {
   position: relative;
-  aspect-ratio: 4 / 5;
+  /* The photo's own shape (3:4), so none of it is cropped */
+  aspect-ratio: 3 / 4;
   overflow: hidden;
   background: var(--ink-2);
   border: 1px solid rgba(206, 164, 55, 0.55);
