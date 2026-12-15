@@ -33,8 +33,8 @@ const alts = {
   'mapedu-1': 'White corner house with curved balconies, seen from the corner',
   'mapedu-7': 'The same house from the front, with its crescent screen and curved balconies',
   'mapedu-2': 'Staircase with timber rail and jali windows',
-  'mapedu-3': 'Open living room and kitchen with a staircase behind',
-  'mapedu-4': 'Living room with a cove-lit ceiling, polished floor and the staircase beyond',
+  'mapedu-3': 'Open living room and kitchen with a cove-lit ceiling and the staircase behind',
+  'mapedu-4': 'Living room with polished grey floor',
   'mapedu-5': 'Covered terrace sit-out with a round skylight',
   'mapedu-6': 'Stairwell seen from the top floor',
 
