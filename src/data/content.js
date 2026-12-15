@@ -192,7 +192,7 @@ export const projects = [
     client: 'Mr. Jabamani',
     category: 'home',
     cover: 'jabamani-2',
-    images: ['jabamani-1', 'jabamani-2', 'jabamani-3', 'jabamani-4', 'jabamani-5', 'jabamani-6'],
+    images: ['jabamani-1', 'jabamani-2', 'jabamani-3', 'jabamani-4', 'jabamani-5'],
     description: 'A two-floor house with a floating timber staircase, a carved main door and a jali wall in the stairwell.',
   },
   {

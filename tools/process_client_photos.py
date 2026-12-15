@@ -20,7 +20,6 @@ PHOTOS = {
     # Only the slots the enhanced set (import_enhanced_photos.py) has no
     # version of. Everything else now comes from that set.
     'mapedu-3': (108, {}),
-    'mapedu-4': (110, {}),
     'selvi-2': (209, {}),
     'selvi-6': (239, {}),
 }

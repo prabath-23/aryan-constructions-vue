@@ -56,7 +56,7 @@ PHOTOS = {
     'jabamani-3': 'file_000000008cd88211aa078d6454088276.png',
     'jabamani-4': 'file_00000000e82882118ae4621cf455e2cd.png',
     'jabamani-5': 'file_000000002d0482118376e4a8462d0c4d.png',
-    'jabamani-6': 'file_000000007d508211a4ed8ad018927286.png',
+    'mapedu-4': 'file_000000007d508211a4ed8ad018927286.png',  # same Mapedu hall, lit; was filed under Vandalur
 }
 
 
