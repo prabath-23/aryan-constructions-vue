@@ -65,7 +65,6 @@ const alts = {
   'jabamani-2': 'Floating timber staircase in the living room',
   'jabamani-3': 'Kitchen with a patterned tile backsplash',
   'jabamani-4': 'Carved wooden main door',
-  'jabamani-5': 'Stairwell with a red jali wall and skylight',
 
   'porur-1': '3D design view of a three-floor white building with wood accents',
   'porur-2': '3D design view of the same building from the front',
