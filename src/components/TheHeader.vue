@@ -4,8 +4,11 @@ import logoMark from '../assets/logo-mark.svg'
 import { navLinks, siteInfo } from '../data/content'
 import { useScrollSpy } from '../composables/useScrollSpy'
 import { lockScroll } from '../motion'
+import { onHome, homeHref, toHome } from '../data/page'
 
 const { isScrolled, progress, activeId } = useScrollSpy(navLinks.map((l) => l.href.slice(1)))
+// On a project page, Portfolio is where we are
+if (!onHome) activeId.value = 'portfolio'
 const isNavOpen = ref(false)
 
 watch(isNavOpen, (open) => {
@@ -56,7 +59,7 @@ onUnmounted(() => {
     <div class="progress" :style="{ transform: `scaleX(${progress})` }"></div>
 
     <div class="container bar">
-      <a href="#top" class="brand" aria-label="Aryan Constructions &amp; Interiors by Aryan Global Pvt. Ltd. home" @click="isNavOpen = false">
+      <a :href="homeHref" class="brand" aria-label="Aryan Constructions &amp; Interiors by Aryan Global Pvt. Ltd. home" @click="isNavOpen = false">
         <img :src="logoMark" alt="" width="34" height="42">
         <span class="wordmark">
           <span class="name">Aryan</span>
@@ -69,7 +72,7 @@ onUnmounted(() => {
           <ul>
             <li v-for="(link, i) in navLinks" :key="link.href">
               <a
-                :href="link.href"
+                :href="toHome(link.href)"
                 :class="{ active: activeId === link.href.slice(1) }"
                 :aria-current="activeId === link.href.slice(1) ? 'true' : undefined"
               >
@@ -82,7 +85,7 @@ onUnmounted(() => {
         </div>
       </nav>
 
-      <a href="#contact" class="btn btn-gold cta"><span>Get a Quote</span><span class="arrow">→</span></a>
+      <a :href="toHome('#contact')" class="btn btn-gold cta"><span>Get a Quote</span><span class="arrow">→</span></a>
 
       <button
         class="burger"
@@ -101,7 +104,7 @@ onUnmounted(() => {
   <div id="mobileNav" class="drawer" :class="{ open: isNavOpen }" data-lenis-prevent>
     <ul class="drawer-links">
       <li v-for="(link, i) in navLinks" :key="link.href">
-        <a :href="link.href" @click="isNavOpen = false">
+        <a :href="toHome(link.href)" @click="isNavOpen = false">
           <span class="i">{{ String(i + 1).padStart(2, '0') }}</span>
           <span class="t">{{ link.label }}</span>
           <span class="arrow">→</span>
@@ -110,7 +113,7 @@ onUnmounted(() => {
     </ul>
     <div class="drawer-foot">
       <a :href="siteInfo.phoneHref">{{ siteInfo.phone }}</a>
-      <a href="#contact" class="btn btn-gold btn-block" @click="isNavOpen = false">
+      <a :href="toHome('#contact')" class="btn btn-gold btn-block" @click="isNavOpen = false">
         <span>Book a Site Visit</span><span class="arrow">→</span>
       </a>
     </div>

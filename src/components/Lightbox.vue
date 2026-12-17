@@ -3,10 +3,10 @@ import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useLightbox } from '../composables/useLightbox'
 
 import { photo } from '../data/photos'
+import { toHome } from '../data/page'
 
 const { state, close, step } = useLightbox()
 const current = computed(() => photo(state.project.images[state.index]))
-const categoryLabels = { home: 'Home', interiors: 'Interiors', design: '3D Design' }
 const images = computed(() => state.project?.images ?? [])
 
 // Which way the next photo comes in: 0 is the wipe on opening, otherwise it
@@ -158,10 +158,10 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
       </div>
 
       <div class="body">
-        <span :class="['cat', state.project.category]">{{ categoryLabels[state.project.category] }}</span>
+        <span class="cat">{{ state.project.label }}</span>
         <h3 id="lbTitle">{{ state.project.title }}</h3>
         <p class="loc">{{ state.project.client }}</p>
-        <p class="body-copy">{{ state.project.description }}</p>
+        <p v-if="state.project.description" class="body-copy">{{ state.project.description }}</p>
 
         <div v-if="state.project.images.length > 1" class="thumbs">
           <button
@@ -176,7 +176,7 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
           </button>
         </div>
 
-        <a href="#contact" class="link" @click="close">
+        <a :href="toHome('#contact')" class="link" @click="close">
           <span>Start a similar project</span><span class="arrow">→</span>
         </a>
       </div>
@@ -250,10 +250,9 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
   font-size: 0.5625rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--bone-28);
+  color: var(--gold);
   padding-bottom: 0.5rem;
 }
-.cat.home { color: var(--gold); }
 
 .body h3 {
   font-size: clamp(1.5rem, 2.6vw, 2.1rem);

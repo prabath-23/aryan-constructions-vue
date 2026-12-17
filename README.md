@@ -75,6 +75,12 @@ no em or en dashes; use a comma, colon, full stop or "to" instead.
 Section order: Hero, Who We Are, Our Story (vision, mission, founder), Team,
 Portfolio, Services, Why Aryan (core values), Reviews, Contact.
 
+Portfolio shows four category cards (Residential, Apartment, Interior,
+Commercial). Each opens its own page, `projects/<category>/`, listing that
+category's projects with every photo shown whole, in the client's order. The
+pages are Vite entries (`vite.config.js`); their HTML is written by
+`node tools/make_project_pages.mjs` and they mount `src/CategoryApp.vue`.
+
 ## Design system
 
 **Concept:** the site reads like an active construction document set — a
@@ -191,12 +197,15 @@ something that looks similar elsewhere.
 
 ## Artwork
 
-Photography is **Aryan's own site photos**. Most slots now use the client's
-enhanced set (Downloads/ARYAN, Dec 2026), imported into the slot its older
-version held by `tools/import_enhanced_photos.py` (resize and strip only, no
-grade; the filename to slot map is in the script). Porur (Mr. Bhanu) keeps its
-earlier three 3D views: one three-floor building and its two front designs. The few slots that set has no
-version of still come from the original WhatsApp photos, below.
+Photography is **Aryan's own photos**.
+
+The project pages use the client's project folders (Downloads/ARYAN_PROJECTS,
+Dec 2026): `1. RESIDENTIAL/1. Mr. KRISHNAN_ MANNIVAKKAM/1.png` and so on.
+`tools/import_projects.py` keeps the client's numbered order for categories,
+projects and photos, resizes and strips them (no grade: they arrive edited)
+and writes `src/data/projectPhotos.json`. Names shown on the site, category
+intros and covers are in `src/data/projects.js`. The About photo comes from
+the client's enhanced set via `tools/import_enhanced_photos.py`.
 
 The six Services cards and the Why Aryan panel use the client's own work
 photos (Downloads/ARYAN2, Dec 2026): a key handover, slab reinforcement, a
@@ -207,31 +216,22 @@ grade and sharpening, and cuts the Why photo to its 4:3 frame. The Turnkey photo
 copy, so it was upscaled with Real-ESRGAN (realesrgan-x4plus) to 3840 wide
 and is served up to 4K; the steps are in the script.
 
-The originals were sent by Mani on WhatsApp. About 40
-of the 185 were selected and edited by `tools/process_client_photos.py`:
-framing and tone only, nothing in a building is painted out. To change the
-selection, edit the list in that script, run it against the WhatsApp export
-folder, then add alt text in `src/data/photos.js` and list the photo on its
-project in `src/data/content.js`.
-
 - All metadata is stripped. The iPhone originals carry GPS, which on a house
   photo is a client's home address. Never publish the originals.
-- Porur is 3D renders, not a finished building. The card, filter and gallery
-  all say so. Keep it that way.
+- Mr. Kumar (Vandalur) and Mrs. Banu (Porur) under Apartment are 3D design
+  views, not finished buildings (`render: true`). Their pages and the
+  lightbox say so. Keep it that way.
 - Photos with housewarming boards are cropped to remove family names.
-- Daylight photos get one shared grade (`grade()` in the script): bright
-  whites roll off instead of glaring on the dark page, mid-tones get depth,
-  colour is lifted and warmed a little, with a soft vignette. Night shots and
-  3D renders skip it. Feature slots (About, Why, Services, card covers) use
-  the most striking shot from each project, cropped tight to the
-  architecture: low angles against the sky, staircases, the marble wall.
+- No photo appears twice on a page: a category cover must not be one of the
+  home page's own photos (the Residential cover is not Mannivakkam 1, which
+  is the Architectural Design service photo).
 - Reviews are short excerpts of real Google reviews. One review on the listing
   is about a different company ("Arani Construction", Vancouver): do not use it.
 
 ## Project structure
 
-- `src/data/content.js` — all site copy, stats, services, projects,
-  testimonials, process steps, contact details. Edit this file to update
+- `src/data/content.js` — all site copy, stats, services, testimonials,
+  process steps, contact details. Projects are in `src/data/projects.js`. Edit this file to update
   content without touching any component.
 - `src/components/` — one component per section.
 - `src/motion/` — motion registry, shared ticker, shared IntersectionObserver

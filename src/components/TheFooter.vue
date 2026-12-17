@@ -1,6 +1,7 @@
 <script setup>
 import { navLinks, siteInfo } from '../data/content'
 import sevenOnLogo from '../assets/7on-logo.svg'
+import { toHome } from '../data/page'
 const year = new Date().getFullYear()
 
 const letters = [...'Aryan']
@@ -18,7 +19,7 @@ const socials = [
       <div class="top">
         <div class="cta-block">
           <p class="label">Ready to start?</p>
-          <a href="#contact" class="big-link">
+          <a :href="toHome('#contact')" class="big-link">
             <span>Book a site visit</span><span class="arrow">→</span>
           </a>
         </div>
@@ -27,7 +28,7 @@ const socials = [
           <div class="col">
             <h4 class="label">Navigate</h4>
             <ul>
-              <li v-for="l in navLinks" :key="l.href"><a :href="l.href">{{ l.label }}</a></li>
+              <li v-for="l in navLinks" :key="l.href"><a :href="toHome(l.href)">{{ l.label }}</a></li>
             </ul>
           </div>
           <div class="col">

@@ -10,9 +10,9 @@ const state = reactive({
 })
 
 export function useLightbox() {
-  function open(project) {
+  function open(project, index = 0) {
     state.project = project
-    state.index = 0
+    state.index = index
     state.isOpen = true
     document.body.style.overflow = 'hidden'
     lockScroll(true)

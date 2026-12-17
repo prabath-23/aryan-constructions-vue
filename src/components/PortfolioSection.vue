@@ -1,33 +1,10 @@
 <script setup>
-import { computed, ref } from 'vue'
-import { portfolioIntro, projects } from '../data/content'
-import { useLightbox } from '../composables/useLightbox'
-import { refreshMotion } from '../motion'
-
+import { portfolioIntro } from '../data/content'
+import { categories } from '../data/projects'
+import { categoryHref } from '../data/page'
 import { photo } from '../data/photos'
 
-const categoryLabels = { home: 'Homes', interiors: 'Interiors', design: '3D Designs' }
-const activeFilter = ref('all')
-const cover = (project) => photo(project.cover || project.images[0])
-const forLabel = (project) => ({ home: 'Built for', interiors: 'Interiors for', design: 'Designed for' })[project.category]
-const filters = computed(() => [
-  { value: 'all', label: 'All', count: projects.length },
-  ...Object.entries(categoryLabels).map(([value, label]) => ({
-    value,
-    label,
-    count: projects.filter((p) => p.category === value).length,
-  })),
-])
-
-const filtered = computed(() =>
-  activeFilter.value === 'all' ? projects : projects.filter((p) => p.category === activeFilter.value)
-)
-
-const { open } = useLightbox()
-
-// When a filter changes the grid's height, scroll-driven motion below it
-// must recalculate its positions.
-const onLayoutChange = () => refreshMotion()
+const cover = (cat) => photo(cat.cover)
 </script>
 
 <template>
@@ -46,42 +23,18 @@ const onLayoutChange = () => refreshMotion()
             <li v-for="f in portfolioIntro.facts" :key="f">{{ f }}</li>
           </ul>
         </div>
-
-        <div class="filters" v-reveal role="tablist" aria-label="Filter projects">
-          <button
-            v-for="f in filters"
-            :key="f.value"
-            role="tab"
-            :aria-selected="activeFilter === f.value"
-            :class="['filter', { active: activeFilter === f.value }]"
-            @click="activeFilter = f.value"
-          >
-            <span>{{ f.label }}</span><sup>{{ f.count }}</sup>
-          </button>
-        </div>
       </div>
 
-      <transition-group
-        tag="div"
-        name="proj"
-        class="grid"
-        @after-enter="onLayoutChange"
-        @after-leave="onLayoutChange"
-      >
-        <article
-          v-for="(project, i) in filtered"
-          :key="project.id"
-          :class="['card', { feature: i === 0 }]"
-          v-reveal
-        >
-          <button class="trigger" :aria-label="`Open photos of ${project.title}, ${project.client}`" @click="open(project)">
+      <div class="grid">
+        <article v-for="cat in categories" :key="cat.id" class="card" v-reveal>
+          <a class="trigger" :href="categoryHref(cat.id)" :aria-label="`${cat.title} projects: ${cat.projects.length} projects, ${cat.photoCount} photos`">
             <span class="frame frame-media" v-reveal.clip>
               <span class="rv" v-parallax="0.1">
                 <img
-                  :src="cover(project).src"
-                  :srcset="cover(project).srcset"
-                  :sizes="i === 0 ? '(min-width: 900px) 66vw, (min-width: 560px) 50vw, 100vw' : '(min-width: 900px) 33vw, (min-width: 560px) 50vw, 100vw'"
-                  :alt="cover(project).alt"
+                  :src="cover(cat).src"
+                  :srcset="cover(cat).srcset"
+                  sizes="(min-width: 1000px) 25vw, (min-width: 560px) 50vw, 100vw"
+                  :alt="cover(cat).alt"
                   loading="lazy"
                   decoding="async"
                 >
@@ -92,17 +45,17 @@ const onLayoutChange = () => refreshMotion()
 
             <span class="meta">
               <span class="meta-main">
-                <span class="idx num-display">{{ String(i + 1).padStart(2, '0') }}</span>
+                <span class="idx num-display">{{ cat.num }}</span>
                 <span class="text">
-                  <strong>{{ project.title }}</strong>
-                  <em class="note">{{ forLabel(project) }} {{ project.client }}</em>
+                  <strong>{{ cat.title }}</strong>
+                  <em class="note">{{ cat.projects.length }} projects · {{ cat.photoCount }} photos</em>
                 </span>
               </span>
-              <span :class="['cat', project.category]">{{ categoryLabels[project.category] }} · {{ project.images.length }}</span>
+              <span class="go" aria-hidden="true">→</span>
             </span>
-          </button>
+          </a>
         </article>
-      </transition-group>
+      </div>
     </div>
   </section>
 </template>
@@ -133,60 +86,13 @@ const onLayoutChange = () => refreshMotion()
   margin-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 
-.filters { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; padding-bottom: 0.5rem; }
-.filter {
-  background: none;
-  border: 0;
-  padding: 0 0 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--bone-28);
-  position: relative;
-  white-space: nowrap;
-  transition: color 0.35s var(--ease);
-}
-.filter sup { font-size: 0.6em; margin-left: 0.35em; font-variant-numeric: tabular-nums; }
-.filter::after {
-  content: "";
-  position: absolute;
-  left: 0; bottom: 0;
-  width: 100%; height: 1px;
-  background: var(--gold-grad);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.45s var(--ease);
-}
-.filter:hover { color: var(--bone-70); }
-.filter.active { color: var(--bone); }
-.filter.active::after { transform: scaleX(1); transform-origin: left; }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: clamp(1.5rem, 3vw, 2.75rem) clamp(1.25rem, 2.5vw, 2rem);
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.75rem) clamp(1rem, 2vw, 1.75rem);
 }
-.card { grid-column: span 2; }
-/* First item runs wider so the grid has a focal point rather than nine equal tiles */
-.card.feature { grid-column: span 4; }
 
-/* Filter switching: surviving cards slide to their new grid position (Vue's
-   FLIP), entering/leaving ones fade and lift instead of popping in place. */
-.proj-move {
-  transition: transform 0.5s var(--ease-out);
-}
-.proj-enter-active {
-  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
-}
-.proj-leave-active {
-  transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
-  /* Pulled out of grid flow while leaving so the remaining cards can slide
-     into place immediately rather than waiting for it to finish fading. */
-  position: absolute;
-}
-.proj-enter-from { opacity: 0; transform: translateY(18px) scale(0.97); }
-.proj-leave-to { opacity: 0; transform: scale(0.96); }
 
 .trigger {
   display: block;
@@ -199,13 +105,10 @@ const onLayoutChange = () => refreshMotion()
 
 .frame {
   display: block;
-  /* Most site photos are upright phone shots. The feature card is the height
-     of its upright neighbour, so the row lines up. */
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 3 / 4;
   background: var(--ink-1);
   border: 1px solid var(--rule);
 }
-.feature .frame { aspect-ratio: 5 / 3; }
 .rv { display: block; }
 .trigger:hover img { scale: 1.07; }
 
@@ -269,24 +172,19 @@ const onLayoutChange = () => refreshMotion()
 }
 .text em { font-size: 0.8125rem; opacity: 0.9; }
 
-.cat {
-  font-size: 0.5625rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--bone-28);
-  white-space: nowrap;
-  padding-top: 0.3rem;
+.go {
+  color: var(--gold);
+  font-size: 1.1rem;
+  padding-top: 0.15rem;
+  transition: transform 0.45s var(--ease);
 }
-.cat.home { color: var(--gold); }
+.trigger:hover .go, .trigger:focus-visible .go { transform: translateX(4px); }
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .grid { grid-template-columns: repeat(2, 1fr); }
-  .card, .card.feature { grid-column: span 1; }
-  .feature .frame { aspect-ratio: 4 / 5; }
-  .head { align-items: flex-start; }
 }
 @media (max-width: 560px) {
   .grid { grid-template-columns: 1fr; }
-  .filters { gap: 1.25rem; }
+  .frame { aspect-ratio: 4 / 5; }
 }
 </style>

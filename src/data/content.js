@@ -130,80 +130,11 @@ export const services = [
 ]
 
 export const portfolioIntro = {
-  paragraph: "With over 60 completed projects since 2019, our work covers architectural design, residential construction, interiors, renovation and turnkey execution. Every project brings its own requirements, so we start by understanding each client's vision. Here are a few recent sites.",
+  paragraph: "With over 60 completed projects since 2019, our work covers architectural design, residential construction, interiors, renovation and turnkey execution. Every project brings its own requirements, so we start by understanding each client's vision. Choose a category to see the projects.",
   facts: ['60+ Projects', 'Since 2019', 'Across Tamil Nadu'],
 }
 
-// Site names and client names are as Mani gave them. `cover` overrides the
-// card image when the first gallery photo doesn't suit the card's shape.
-export const projects = [
-  {
-    id: 'nedungundram',
-    title: 'Nedungundram Site',
-    client: 'Mrs. Venkata Lakshmi',
-    category: 'home',
-    images: ['nedungundram-1', 'nedungundram-3', 'nedungundram-4', 'nedungundram-5', 'nedungundram-6', 'nedungundram-7', 'nedungundram-8'],
-    description: 'A double-height living room with a marble feature wall, a floating staircase with gold-finish railing, a full kitchen and carved wooden doors.',
-  },
-  {
-    id: 'mapedu',
-    title: 'Mapedu Site',
-    client: 'Mr. Prabhu',
-    category: 'home',
-    images: ['mapedu-1', 'mapedu-7', 'mapedu-2', 'mapedu-3', 'mapedu-4', 'mapedu-5', 'mapedu-6'],
-    description: 'A corner house with curved balconies, a staircase lit through jali windows and a covered sit-out on the terrace.',
-  },
-  {
-    id: 'vandalur-selvi',
-    title: 'Vandalur Site',
-    client: 'Mrs. Selvi',
-    category: 'interiors',
-    images: ['selvi-1', 'selvi-2', 'selvi-3', 'selvi-4', 'selvi-5', 'selvi-6', 'selvi-7', 'selvi-8'],
-    description: 'A green modular kitchen, wooden partition units, a floating glass staircase and marble bathrooms.',
-  },
-  {
-    id: 'mudichur',
-    title: 'Mudichur Site',
-    client: 'Mr. Ramesh',
-    category: 'home',
-    images: ['mudichur-1', 'mudichur-2'],
-    description: 'A clean two-floor house front with a glass balcony, a screen panel and a wood-finish gate.',
-  },
-  {
-    id: 'thalambur',
-    title: 'Thalambur Site',
-    client: 'Mr. Pondhuran',
-    category: 'interiors',
-    cover: 'thalambur-2',
-    images: ['thalambur-1', 'thalambur-2', 'thalambur-3', 'thalambur-4', 'thalambur-5', 'thalambur-6', 'thalambur-7'],
-    description: 'A glass-front kitchen, wardrobes built around window seats and marble-look floors throughout.',
-  },
-  {
-    id: 'selaiyur',
-    title: 'Selaiyur Site',
-    client: 'Mr. Joel',
-    category: 'home',
-    images: ['selaiyur-1', 'selaiyur-2'],
-    description: 'A corner house with wood cladding, vertical fins and a glass balcony.',
-  },
-  {
-    id: 'vandalur-jabamani',
-    title: 'Vandalur Site',
-    client: 'Mr. Jabamani',
-    category: 'home',
-    cover: 'jabamani-2',
-    images: ['jabamani-1', 'jabamani-2', 'jabamani-3', 'jabamani-4'],
-    description: 'A two-floor house with a floating timber staircase, a carved main door and a jali wall in the stairwell.',
-  },
-  {
-    id: 'porur',
-    title: 'Porur Site',
-    client: 'Mr. Bhanu',
-    category: 'design',
-    images: ['porur-1', 'porur-2', 'porur-3'],
-    description: 'A three-floor building with two front designs to choose from. These are 3D design views, not photos.',
-  },
-]
+// The projects themselves, by category, are in projects.js.
 
 // The client's core values, shown as "Why choose Aryan?"
 export const coreValues = [

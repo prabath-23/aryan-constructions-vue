@@ -26,8 +26,12 @@ function measure() {
 }
 
 onMounted(() => {
-  io = new IntersectionObserver(([e]) => (hidden.value = e.isIntersecting), { threshold: 0.15 })
-  io.observe(document.getElementById('contact'))
+  // Project pages have no contact section, so there it only lifts at the end
+  const contact = document.getElementById('contact')
+  if (contact) {
+    io = new IntersectionObserver(([e]) => (hidden.value = e.isIntersecting), { threshold: 0.15 })
+    io.observe(contact)
+  }
   // the footer may mount a frame after this button
   const start = () => {
     const line = measure()

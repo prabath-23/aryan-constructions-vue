@@ -1,0 +1,563 @@
+{
+ "mannivakkam": [
+  {
+   "key": "mannivakkam-1",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "mannivakkam-2",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "mannivakkam-3",
+   "w": 1031,
+   "h": 1525
+  },
+  {
+   "key": "mannivakkam-4",
+   "w": 1122,
+   "h": 1402
+  },
+  {
+   "key": "mannivakkam-5",
+   "w": 1448,
+   "h": 1086
+  },
+  {
+   "key": "mannivakkam-6",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "mannivakkam-7",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "mannivakkam-8",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "mannivakkam-9",
+   "w": 1086,
+   "h": 1448
+  }
+ ],
+ "mapedu": [
+  {
+   "key": "mapedu-1",
+   "w": 1155,
+   "h": 1362
+  },
+  {
+   "key": "mapedu-2",
+   "w": 1097,
+   "h": 1434
+  },
+  {
+   "key": "mapedu-3",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "mapedu-4",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "mapedu-5",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "mapedu-6",
+   "w": 1086,
+   "h": 1448
+  }
+ ],
+ "nedungundram": [
+  {
+   "key": "nedungundram-1",
+   "w": 1605,
+   "h": 980
+  },
+  {
+   "key": "nedungundram-2",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "nedungundram-3",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "nedungundram-4",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "nedungundram-5",
+   "w": 1097,
+   "h": 1434
+  },
+  {
+   "key": "nedungundram-6",
+   "w": 1086,
+   "h": 1448
+  }
+ ],
+ "selaiyur-joel": [
+  {
+   "key": "selaiyur-joel-1",
+   "w": 1214,
+   "h": 1295
+  },
+  {
+   "key": "selaiyur-joel-2",
+   "w": 1439,
+   "h": 1093
+  },
+  {
+   "key": "selaiyur-joel-3",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "selaiyur-joel-4",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "selaiyur-joel-5",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "selaiyur-joel-6",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "selaiyur-joel-7",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "selaiyur-joel-8",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "selaiyur-joel-9",
+   "w": 1086,
+   "h": 1448
+  }
+ ],
+ "tambaram-kannapan": [
+  {
+   "key": "tambaram-kannapan-1",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "tambaram-kannapan-2",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "tambaram-kannapan-3",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "tambaram-kannapan-4",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "tambaram-kannapan-5",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "tambaram-kannapan-6",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "tambaram-kannapan-7",
+   "w": 1086,
+   "h": 1448
+  }
+ ],
+ "dks-temple-bay": [
+  {
+   "key": "dks-temple-bay-1",
+   "w": 1087,
+   "h": 1447
+  },
+  {
+   "key": "dks-temple-bay-2",
+   "w": 1088,
+   "h": 1445
+  }
+ ],
+ "vandalur-kumar": [
+  {
+   "key": "vandalur-kumar-1",
+   "w": 1122,
+   "h": 1402
+  },
+  {
+   "key": "vandalur-kumar-2",
+   "w": 1122,
+   "h": 1402
+  },
+  {
+   "key": "vandalur-kumar-3",
+   "w": 1122,
+   "h": 1402
+  },
+  {
+   "key": "vandalur-kumar-4",
+   "w": 1122,
+   "h": 1402
+  }
+ ],
+ "porur-banu": [
+  {
+   "key": "porur-banu-1",
+   "w": 1672,
+   "h": 941
+  },
+  {
+   "key": "porur-banu-2",
+   "w": 1672,
+   "h": 941
+  },
+  {
+   "key": "porur-banu-3",
+   "w": 1672,
+   "h": 941
+  },
+  {
+   "key": "porur-banu-4",
+   "w": 1672,
+   "h": 941
+  },
+  {
+   "key": "porur-banu-5",
+   "w": 1672,
+   "h": 940
+  }
+ ],
+ "vandalur-k-kumar": [
+  {
+   "key": "vandalur-k-kumar-1",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "vandalur-k-kumar-2",
+   "w": 1086,
+   "h": 1448
+  }
+ ],
+ "vandalur-selvi": [
+  {
+   "key": "vandalur-selvi-1",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "vandalur-selvi-2",
+   "w": 1198,
+   "h": 1313
+  },
+  {
+   "key": "vandalur-selvi-3",
+   "w": 1280,
+   "h": 1229
+  },
+  {
+   "key": "vandalur-selvi-4",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "vandalur-selvi-5",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "vandalur-selvi-6",
+   "w": 1086,
+   "h": 1448
+  }
+ ],
+ "thalambur-pondurai": [
+  {
+   "key": "thalambur-pondurai-1",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "thalambur-pondurai-2",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "thalambur-pondurai-3",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "thalambur-pondurai-4",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "thalambur-pondurai-5",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "thalambur-pondurai-6",
+   "w": 1086,
+   "h": 1448
+  }
+ ],
+ "urapakkam-vignesh": [
+  {
+   "key": "urapakkam-vignesh-1",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "urapakkam-vignesh-2",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "urapakkam-vignesh-3",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "urapakkam-vignesh-4",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "urapakkam-vignesh-5",
+   "w": 1087,
+   "h": 1447
+  },
+  {
+   "key": "urapakkam-vignesh-6",
+   "w": 1086,
+   "h": 1448
+  }
+ ],
+ "selaiyur-prabhu": [
+  {
+   "key": "selaiyur-prabhu-1",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "selaiyur-prabhu-2",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "selaiyur-prabhu-3",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "selaiyur-prabhu-4",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "selaiyur-prabhu-5",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "selaiyur-prabhu-6",
+   "w": 1086,
+   "h": 1448
+  }
+ ],
+ "vandalur-tk-kumar": [
+  {
+   "key": "vandalur-tk-kumar-1",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "vandalur-tk-kumar-2",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "vandalur-tk-kumar-3",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "vandalur-tk-kumar-4",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "vandalur-tk-kumar-5",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "vandalur-tk-kumar-6",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "vandalur-tk-kumar-7",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "vandalur-tk-kumar-8",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "vandalur-tk-kumar-9",
+   "w": 1086,
+   "h": 1448
+  }
+ ],
+ "dg-groups": [
+  {
+   "key": "dg-groups-1",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "dg-groups-2",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "dg-groups-3",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "dg-groups-4",
+   "w": 1086,
+   "h": 1448
+  }
+ ],
+ "tara-spa": [
+  {
+   "key": "tara-spa-1",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "tara-spa-2",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "tara-spa-3",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "tara-spa-4",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "tara-spa-5",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "tara-spa-6",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "tara-spa-7",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "tara-spa-8",
+   "w": 1086,
+   "h": 1448
+  }
+ ],
+ "bluedent": [
+  {
+   "key": "bluedent-1",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "bluedent-2",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "bluedent-3",
+   "w": 1086,
+   "h": 1448
+  },
+  {
+   "key": "bluedent-4",
+   "w": 1086,
+   "h": 1448
+  }
+ ],
+ "cafe-king": [
+  {
+   "key": "cafe-king-1",
+   "w": 1536,
+   "h": 1024
+  },
+  {
+   "key": "cafe-king-2",
+   "w": 1536,
+   "h": 1024
+  },
+  {
+   "key": "cafe-king-3",
+   "w": 1145,
+   "h": 1374
+  },
+  {
+   "key": "cafe-king-4",
+   "w": 1206,
+   "h": 1304
+  },
+  {
+   "key": "cafe-king-5",
+   "w": 1121,
+   "h": 1403
+  },
+  {
+   "key": "cafe-king-6",
+   "w": 1134,
+   "h": 1387
+  }
+ ]
+}
