@@ -2,8 +2,13 @@
 // for a CMS or API response later: components just consume these shapes.
 // Copy comes from the client's own content document (Nov 2026).
 
+// "Constructions & Interiors" and "by Aryan Global Pvt. Ltd." never break
+// across lines: keep() joins each with non-breaking spaces wherever it shows.
+const keep = (text) =>
+  text.replace(/Constructions & Interiors|by Aryan Global Pvt\. Ltd\./g, (m) => m.replace(/ /g, '\u00a0'))
+
 export const siteInfo = {
-  name: 'Aryan Constructions & Interiors by Aryan Global Pvt. Ltd.',
+  name: keep('Aryan Constructions & Interiors by Aryan Global Pvt. Ltd.'),
   founded: '2019',
   phone: '+91 93444 15551',
   phoneHref: 'tel:+919344415551',
@@ -36,7 +41,7 @@ export const heroStrip = [
 // "Who we are", straight after the hero.
 export const intro = {
   paragraphs: [
-    'Established in 2019, Aryan Constructions & Interiors by Aryan Global Pvt. Ltd. is a Chennai-based construction, architecture and interior design company headquartered in Vandalur, Chennai, Tamil Nadu.',
+    keep('Established in 2019, Aryan Constructions & Interiors by Aryan Global Pvt. Ltd. is a Chennai-based construction, architecture and interior design company headquartered in Vandalur, Chennai, Tamil Nadu.'),
     'We specialise in thoughtfully designed residential and commercial spaces, through a combination of quality-driven construction, architectural creativity and technical expertise.',
     "From architectural planning and house construction to interior design, renovation and turnkey solutions, we tailor every project to our clients' requirements, lifestyle and budget.",
     'With our roots in Chennai and projects across Tamil Nadu, we are committed to functional, refined and lasting spaces through transparent communication, professional execution and attention to detail.',
@@ -58,7 +63,7 @@ export const founder = {
   name: 'Er. Manikandan M.',
   // A photo key from photos.js (null shows his initials instead).
   photo: 'founder',
-  caption: 'Er. Manikandan M. at the Aryan Constructions & Interiors office, Vandalur',
+  caption: keep('Er. Manikandan M. at the Aryan Constructions & Interiors office, Vandalur'),
   initials: 'MM',
   role: 'Founder & Managing Director',
   credentials: ['B.E. Civil Engineering', 'CMDA Registered Construction Engineer', '12+ Years Experience'],
@@ -70,7 +75,7 @@ export const founder = {
 
 export const team = {
   paragraphs: [
-    'At Aryan Constructions & Interiors by Aryan Global Pvt. Ltd., we believe successful projects are built through teamwork, technical expertise and effective coordination.',
+    keep('At Aryan Constructions & Interiors by Aryan Global Pvt. Ltd., we believe successful projects are built through teamwork, technical expertise and effective coordination.'),
     'Our multidisciplinary team brings together construction professionals, site engineers, architects and administrative staff, working together to turn ideas into completed spaces.',
   ],
   structure: [
