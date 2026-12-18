@@ -64,6 +64,7 @@ onUnmounted(() => {
         <span class="wordmark">
           <span class="name">Aryan</span>
           <span class="sub">Constructions &amp; Interiors</span>
+          <span class="by">by Aryan Global Pvt. Ltd.</span>
         </span>
       </a>
 
@@ -156,8 +157,8 @@ onUnmounted(() => {
 }
 .scrolled .bar { padding-top: 0.75rem; padding-bottom: 0.75rem; }
 
-.brand { display: flex; align-items: center; gap: 0.75rem; }
-.wordmark { display: flex; flex-direction: column; line-height: 1.15; }
+.brand { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
+.wordmark { display: flex; flex-direction: column; line-height: 1.15; white-space: nowrap; }
 .name {
   font-family: var(--font-logo);
   font-weight: 700;
@@ -170,6 +171,14 @@ onUnmounted(() => {
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--bone-45);
+}
+.by {
+  margin-top: 0.2rem;
+  font-size: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
 }
 
 .nav-track { position: relative; }
@@ -189,6 +198,7 @@ onUnmounted(() => {
   padding: 0.5rem 0.85rem;
   font-size: 0.75rem;
   letter-spacing: 0.1em;
+  white-space: nowrap;
   color: var(--bone-45);
   transition: color 0.35s var(--ease);
 }
@@ -277,6 +287,15 @@ onUnmounted(() => {
   color: var(--bone-45);
 }
 
+/* Laptop widths: the full logo lockup plus seven links only fit when the
+   links drop their numbers and close up. */
+@media (max-width: 1360px) {
+  .bar { gap: 1.25rem; }
+  .nav ul { gap: 0; }
+  .nav a { padding: 0.5rem 0.6rem; }
+  .nav a .i { display: none; }
+  .cta { white-space: nowrap; }
+}
 @media (max-width: 1080px) {
   .nav, .cta { display: none; }
   .burger { display: block; }
