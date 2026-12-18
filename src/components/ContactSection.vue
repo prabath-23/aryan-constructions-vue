@@ -159,6 +159,11 @@ const details = [
   font-size: 0.9375rem;
   color: var(--bone-70);
 }
+/* Grid items default to min-width: auto, so one long word (the email
+   address) could widen the whole page. Let them shrink, and let a long value
+   wrap rather than spill. */
+.grid > * { min-width: 0; }
+.details li > :last-child { min-width: 0; overflow-wrap: anywhere; }
 .details a { transition: color 0.3s var(--ease); }
 .details a:hover { color: var(--gold); }
 
@@ -285,5 +290,9 @@ const details = [
 @media (max-width: 900px) {
   .grid { grid-template-columns: 1fr; }
   .details li { grid-template-columns: 5.5rem 1fr; font-size: 0.875rem; }
+}
+/* Smallest phones: label above value, so the email fits on one line */
+@media (max-width: 380px) {
+  .details li { grid-template-columns: 1fr; gap: 0.3rem; }
 }
 </style>
