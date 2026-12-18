@@ -62,7 +62,8 @@ onUnmounted(() => {
       <a :href="homeHref" class="brand" aria-label="Aryan Constructions &amp; Interiors by Aryan Global Pvt. Ltd. home" @click="isNavOpen = false">
         <img :src="logoMark" alt="" width="34" height="42">
         <span class="wordmark">
-          <span class="name">Aryan</span>
+          <!-- As on the letterhead: ARYAN spread to the width of the line below -->
+          <span class="name"><span v-for="(ch, i) in 'Aryan'" :key="i">{{ ch }}</span></span>
           <span class="sub">Constructions &amp; Interiors</span>
           <span class="by">by Aryan Global Pvt. Ltd.</span>
         </span>
@@ -158,22 +159,33 @@ onUnmounted(() => {
 .scrolled .bar { padding-top: 0.75rem; padding-bottom: 0.75rem; }
 
 .brand { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
-.wordmark { display: flex; flex-direction: column; line-height: 1.15; white-space: nowrap; }
+.wordmark {
+  display: inline-grid;
+  justify-items: center;
+  line-height: 1.15;
+  white-space: nowrap;
+}
 .name {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
   font-family: var(--font-logo);
   font-weight: 700;
-  font-size: 1.15rem;
-  letter-spacing: 0.24em;
+  font-size: 1.3rem;
+  line-height: 1.05;
   text-transform: uppercase;
 }
+/* Letter-spacing also trails the last letter; the negative margin takes it
+   back off so each line is truly centred. */
 .sub {
+  margin-right: -0.16em;
   font-size: 0.5625rem;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--bone-45);
 }
 .by {
-  margin-top: 0.2rem;
+  margin: 0.2rem -0.16em 0 0;
   font-size: 0.5rem;
   font-weight: 600;
   letter-spacing: 0.16em;
