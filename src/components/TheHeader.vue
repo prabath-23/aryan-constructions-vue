@@ -159,7 +159,7 @@ onUnmounted(() => {
 .scrolled .bar { padding-top: 0.75rem; padding-bottom: 0.75rem; }
 
 .brand { display: flex; align-items: center; gap: 0.85rem; flex-shrink: 0; }
-.brand img { width: 44px; height: auto; }
+.brand img { width: 54px; height: auto; }
 .wordmark {
   display: inline-grid;
   justify-items: center;
@@ -172,7 +172,7 @@ onUnmounted(() => {
   width: 100%;
   font-family: var(--font-logo);
   font-weight: 700;
-  font-size: 1.6rem;
+  font-size: 1.3rem;
   line-height: 1.05;
   text-transform: uppercase;
 }
@@ -180,14 +180,14 @@ onUnmounted(() => {
    back off so each line is truly centred. */
 .sub {
   margin-right: -0.16em;
-  font-size: 0.6875rem;
+  font-size: 0.5625rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--bone-45);
 }
 .by {
   margin: 0.2rem -0.16em 0 0;
-  font-size: 0.6rem;
+  font-size: 0.5rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -311,15 +311,12 @@ onUnmounted(() => {
 }
 @media (max-width: 1080px) {
   .nav, .cta { display: none; }
-}
-/* Small phones: a step down so the lockup still clears the menu button */
-@media (max-width: 400px) {
-  .brand { gap: 0.7rem; }
-  .brand img { width: 38px; }
-  .name { font-size: 1.4rem; }
-  .sub { font-size: 0.6rem; }
-  .by { font-size: 0.53rem; }
   .burger { display: block; }
+}
+/* Small phones: the mark a step down so the lockup clears the menu button */
+@media (max-width: 400px) {
+  .brand { gap: 0.6rem; }
+  .brand img { width: 46px; }
 }
 @media (min-width: 1081px) {
   .drawer { display: none; }

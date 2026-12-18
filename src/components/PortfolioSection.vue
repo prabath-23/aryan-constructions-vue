@@ -40,7 +40,10 @@ const cover = (cat) => photo(cat.cover)
                 >
               </span>
               <span class="scan" aria-hidden="true"></span>
-              <span class="view"><span class="arrow">↗</span></span>
+              <!-- Drawn, not the ↗ character: iPhones show that one as an emoji -->
+              <span class="view" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M3.5 12.5l9-9M5.5 3.5h7v7"/></svg>
+              </span>
             </span>
 
             <span class="meta">
